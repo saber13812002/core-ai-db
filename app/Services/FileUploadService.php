@@ -71,6 +71,16 @@ class FileUploadService extends BaseService
             throw FileUploadException::mimeMismatch($declaredMime, implode(', ', $allowed[$extension]));
         }
 
+        // Idempotent re-registration: the external_ref identifies the source
+        // item (e.g. one lesson), so re-uploading it — even with fresh bytes —
+        // returns the existing row with duplicate=true instead of 422-ing on
+        // the unique constraint. The DB unique index stays as a race safety net.
+        $existingRef = $this->repository->findByExternalRef($options['external_ref'] ?? null);
+
+        if ($existingRef !== null) {
+            return new UploadResult($existingRef, true);
+        }
+
         $metadata = $this->resolveAndValidateMetadata($options['metadata'] ?? null, $options['metadata_schema'] ?? null, $extension);
 
         $sha256 = hash_file('sha256', $file->getRealPath());
@@ -144,12 +154,14 @@ class FileUploadService extends BaseService
             return $metadata;
         }
 
-        $errors = MetadataValidator::validate($metadata ?? [], $schema->schema ?? []);
+        $normalized = MetadataValidator::normalize($metadata ?? [], $schema->schema ?? []);
+
+        $errors = MetadataValidator::validate($normalized, $schema->schema ?? []);
 
         if ($errors !== []) {
             throw MetadataValidationException::for($errors);
         }
 
-        return $metadata;
+        return $normalized;
     }
 }

@@ -21,7 +21,9 @@ class UploadSourceFileRequest extends FormRequest
         // error codes are returned.
         return [
             'file' => ['required', 'file'],
-            'external_ref' => ['nullable', 'string', 'max:100', 'unique:source_files,external_ref'],
+            // No 'unique' rule here: FileUploadService resolves an existing
+            // external_ref as an idempotent duplicate (200) instead of 422.
+            'external_ref' => ['nullable', 'string', 'max:100'],
             'language' => ['nullable', 'string', 'max:10'],
             'metadata' => ['nullable', 'array'],
             'metadata_schema' => ['nullable', 'string', 'max:200'],

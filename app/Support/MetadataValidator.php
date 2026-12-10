@@ -48,6 +48,60 @@ class MetadataValidator
     }
 
     /**
+     * Normalize schema-declared types for form-encoded (multipart) input,
+     * where booleans and integers arrive as strings. Boolean-typed values
+     * are cast from boolean-like strings ('true'/'false'/'1'/'0', any case);
+     * integer-typed values are cast from numeric strings. The normalized
+     * array is what should be validated AND stored, so jsonb keeps real
+     * booleans instead of the string "false".
+     *
+     * @param  array<string, mixed>  $metadata
+     * @param  array<string, array<string, mixed>>  $schema
+     * @return array<string, mixed>
+     */
+    public static function normalize(array $metadata, array $schema): array
+    {
+        foreach ($schema as $key => $definition) {
+            if (! array_key_exists($key, $metadata)) {
+                continue;
+            }
+
+            $type = $definition['type'] ?? 'string';
+            $value = $metadata[$key];
+
+            if ($type === 'boolean') {
+                $metadata[$key] = self::toBoolean($value);
+            } elseif ($type === 'integer'
+                && is_string($value) && preg_match('/^-?\d+$/', $value)) {
+                $metadata[$key] = (int) $value;
+            }
+        }
+
+        return $metadata;
+    }
+
+    private static function toBoolean(mixed $value): mixed
+    {
+        if (is_bool($value) || is_int($value) || is_float($value)) {
+            return (bool) $value;
+        }
+
+        if (is_string($value)) {
+            $normalized = strtolower(trim($value));
+
+            if ($normalized === 'true' || $normalized === '1') {
+                return true;
+            }
+
+            if ($normalized === 'false' || $normalized === '0') {
+                return false;
+            }
+        }
+
+        return $value;
+    }
+
+    /**
      * @param  array<int, mixed>|null  $enum
      * @return array<int, string>
      */

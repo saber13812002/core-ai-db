@@ -4,6 +4,8 @@ A Laravel 13 backend for the **Core AI Factory**: a pipeline that ingests source
 
 Everything is exposed as a **versioned REST API** (`/api/v1`) with full CRUD for every domain entity, plus file upload/download and metadata schemas — **124 endpoints**, all behind **API-key authentication** (`X-API-Key`). A test-driven acceptance map of everything shipped lives in [`plans/e2e-test-coverage.md`](plans/e2e-test-coverage.md).
 
+> **Connecting another project (or an AI agent) to this API?** Start with [`plans/api-usage-guide.md`](plans/api-usage-guide.md) — IP, ports, curl examples, direct DB access, and Grafana dashboard in one place.
+
 ## Tech Stack
 
 | Layer | Technology |

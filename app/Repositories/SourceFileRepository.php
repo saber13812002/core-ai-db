@@ -22,6 +22,15 @@ class SourceFileRepository extends BaseRepository
         return $this->query()->where('checksum_sha256', $sha256)->first();
     }
 
+    public function findByExternalRef(?string $externalRef): ?SourceFile
+    {
+        if ($externalRef === null || $externalRef === '') {
+            return null;
+        }
+
+        return $this->query()->where('external_ref', $externalRef)->first();
+    }
+
     /**
      * Paginated list, optionally filtered by JSONB metadata field equality:
      * GET /files?metadata[key]=value (repeatable per key).

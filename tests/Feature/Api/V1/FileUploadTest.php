@@ -191,13 +191,25 @@ class FileUploadTest extends ApiTestCase
         $this->assertStringNotContainsString('..', dirname($stored));
     }
 
-    public function test_duplicate_external_ref_is_422(): void
+    public function test_reupload_with_same_external_ref_is_idempotent(): void
     {
-        SourceFile::factory()->create(['external_ref' => 'taken-001']);
+        $first = $this->upload(
+            UploadedFile::fake()->createWithContent('one.mp3', 'lecture-bytes-v1'),
+            ['external_ref' => 'lesson-12214'],
+        );
+        $first->assertCreated()->assertJsonPath('duplicate', false);
 
-        $this->upload(UploadedFile::fake()->create('a.mp3', 4, 'audio/mpeg'), ['external_ref' => 'taken-001'])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors(['external_ref']);
+        // Pipeline re-run: same external_ref returns the existing row (200)
+        // with duplicate=true — no second row, no 422.
+        $second = $this->upload(
+            UploadedFile::fake()->createWithContent('one.mp3', 'lecture-bytes-v1'),
+            ['external_ref' => 'lesson-12214'],
+        );
+        $second->assertOk()
+            ->assertJsonPath('duplicate', true)
+            ->assertJsonPath('data.id', $first->json('data.id'));
+
+        $this->assertSame(1, SourceFile::where('external_ref', 'lesson-12214')->count());
     }
 
     // Metadata schema on upload (US-08)
@@ -283,5 +295,30 @@ class FileUploadTest extends ApiTestCase
         )
             ->assertUnprocessable()
             ->assertJsonPath('error.code', 'metadata_schema_not_found');
+    }
+
+    public function test_boolean_like_strings_are_normalized_to_real_booleans(): void
+    {
+        MetadataSchema::factory()->create([
+            'scope' => 'mp3',
+            'schema' => [
+                'title' => ['type' => 'string', 'required' => true],
+                'date_is_edited' => ['type' => 'boolean'],
+            ],
+        ]);
+
+        // Multipart form fields arrive as strings ('true'/'false').
+        $response = $this->post('/api/v1/files/upload', [
+            'file' => UploadedFile::fake()->create('bool.mp3', 4, 'audio/mpeg'),
+            'metadata' => ['title' => 'درس', 'date_is_edited' => 'false'],
+        ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('data.metadata.title', 'درس')
+            ->assertJsonPath('data.metadata.date_is_edited', false);
+
+        $stored = SourceFile::find($response->json('data.id'));
+        $this->assertIsBool($stored->metadata['date_is_edited']);
+        $this->assertFalse($stored->metadata['date_is_edited']);
     }
 }

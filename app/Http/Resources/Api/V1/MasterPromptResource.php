@@ -40,7 +40,7 @@ class MasterPromptResource extends JsonResource
                 'name_fa' => $rel->name_fa,
             ]),
             'parent_prompt_id' => $this->parent_prompt_id,
-            'parent_prompt' => $this->whenLoaded('parentPrompt', fn (self $rel): array => [
+            'parent_prompt' => $this->whenLoaded('parentPrompt', fn (MasterPrompt $rel): array => [
                 'id' => $rel->id,
                 'name' => $rel->name,
                 'version' => $rel->version,
