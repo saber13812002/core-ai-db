@@ -1,0 +1,613 @@
+====================================================================================================
+DATABASE SCHEMA DUMP - core_ai_db_staging
+Host: 172.30.0.133 | Container: core-ai-db-staging-db-1 | User: core_ai | DB: core_ai_db_staging | Schema: public
+Dumped: 2026-12-09
+====================================================================================================
+
+====================================================================================================
+SECTION 1: ALL TABLES (distinct)
+====================================================================================================
+
+api_keys
+automation_actions
+automation_flows
+automation_jobs
+benchmark_results
+benchmark_sessions
+cache
+cache_locks
+cleaned_outputs
+dataset_items
+datasets
+failed_jobs
+feedback_logs
+human_ground_truth
+idempotency_keys
+integration_events
+job_batches
+jobs
+metadata_schemas
+migrations
+model_benchmark_metrics
+model_evaluations
+model_releases
+models
+output_types
+password_reset_tokens
+processed_outputs
+projects
+prompts
+release_reports
+service_call_logs
+service_registry
+sessions
+source_files
+source_types
+trained_models
+training_jobs
+users
+v_benchmark_comparison
+v_execution_matrix
+v_latest_outputs
+vector_collection_items
+vector_collections
+
+
+====================================================================================================
+SECTION 2: ALL COLUMNS BY TABLE
+Format: table_name | column_name | data_type | is_nullable | column_default
+====================================================================================================
+
+api_keys|id|uuid|NO|
+api_keys|name|character varying|NO|
+api_keys|key_hash|character varying|NO|
+api_keys|scopes|jsonb|YES|
+api_keys|is_active|boolean|NO|true
+api_keys|last_used_at|timestamp without time zone|YES|
+api_keys|created_by|uuid|YES|
+api_keys|created_at|timestamp without time zone|YES|
+api_keys|updated_at|timestamp without time zone|YES|
+automation_actions|id|bigint|NO|nextval('automation_actions_id_seq'::regclass)
+automation_actions|code|character varying|NO|
+automation_actions|name_fa|character varying|NO|
+automation_actions|description|text|YES|
+automation_actions|action_category|character varying|YES|
+automation_actions|input_file_types|jsonb|NO|
+automation_actions|output_type_id|bigint|YES|
+automation_actions|requires_prompt|boolean|NO|false
+automation_actions|is_batchable|boolean|NO|true
+automation_actions|is_active|boolean|NO|true
+automation_actions|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+automation_flows|id|uuid|NO|
+automation_flows|name|character varying|NO|
+automation_flows|platform|character varying|NO|
+automation_flows|platform_flow_id|character varying|YES|
+automation_flows|description|text|YES|
+automation_flows|input_file_types|jsonb|YES|
+automation_flows|output_type_id|bigint|YES|
+automation_flows|action_id|integer|YES|
+automation_flows|config|jsonb|YES|'{}'::jsonb
+automation_flows|is_active|boolean|NO|true
+automation_flows|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+automation_flows|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+automation_jobs|id|uuid|NO|
+automation_jobs|batch_id|uuid|YES|
+automation_jobs|source_file_id|uuid|NO|
+automation_jobs|action_id|integer|NO|
+automation_jobs|flow_id|uuid|YES|
+automation_jobs|model_id|integer|YES|
+automation_jobs|prompt_id|uuid|YES|
+automation_jobs|cleaning_prompt_id|uuid|YES|
+automation_jobs|parent_job_id|uuid|YES|
+automation_jobs|rerun_reason|character varying|YES|
+automation_jobs|rerun_of_job_id|uuid|YES|
+automation_jobs|status|character varying|NO|'queued'::character varying
+automation_jobs|priority|integer|NO|5
+automation_jobs|progress_percent|integer|NO|0
+automation_jobs|estimated_cost_usd|numeric|YES|
+automation_jobs|estimated_duration_sec|integer|YES|
+automation_jobs|actual_cost_usd|numeric|YES|
+automation_jobs|actual_duration_sec|integer|YES|
+automation_jobs|token_count|integer|YES|
+automation_jobs|service_id|integer|YES|
+automation_jobs|external_job_id|character varying|YES|
+automation_jobs|request_payload|jsonb|YES|
+automation_jobs|response_payload|jsonb|YES|
+automation_jobs|error_message|text|YES|
+automation_jobs|retry_count|integer|NO|0
+automation_jobs|max_retries|integer|NO|3
+automation_jobs|queued_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+automation_jobs|started_at|timestamp without time zone|YES|
+automation_jobs|completed_at|timestamp without time zone|YES|
+automation_jobs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+automation_jobs|created_by|uuid|YES|
+automation_jobs|source|character varying|NO|'api'::character varying
+automation_jobs|is_automatic|boolean|NO|false
+benchmark_results|id|uuid|NO|
+benchmark_results|benchmark_session_id|uuid|NO|
+benchmark_results|candidate_output_id|uuid|YES|
+benchmark_results|candidate_cleaned_id|uuid|YES|
+benchmark_results|baseline_output_id|uuid|YES|
+benchmark_results|baseline_cleaned_id|uuid|YES|
+benchmark_results|ground_truth_id|uuid|YES|
+benchmark_results|overall_score|numeric|YES|
+benchmark_results|quality_rate|numeric|YES|
+benchmark_results|metrics|jsonb|YES|'{}'::jsonb
+benchmark_results|comparison_details|jsonb|YES|'{}'::jsonb
+benchmark_results|is_candidate_better|boolean|YES|
+benchmark_results|improvement_percent|numeric|YES|
+benchmark_results|judge_model_id|integer|YES|
+benchmark_results|judge_prompt_id|uuid|YES|
+benchmark_results|judge_raw_response|jsonb|YES|
+benchmark_results|human_validated|boolean|NO|false
+benchmark_results|human_validated_by|uuid|YES|
+benchmark_results|human_validated_at|timestamp without time zone|YES|
+benchmark_results|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+benchmark_results|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+benchmark_sessions|id|uuid|NO|
+benchmark_sessions|name|character varying|NO|
+benchmark_sessions|description|text|YES|
+benchmark_sessions|benchmark_type|character varying|NO|
+benchmark_sessions|source_file_id|uuid|YES|
+benchmark_sessions|output_type_id|integer|YES|
+benchmark_sessions|action_id|integer|YES|
+benchmark_sessions|judge_model_id|integer|YES|
+benchmark_sessions|judge_prompt_id|uuid|YES|
+benchmark_sessions|status|character varying|NO|'pending'::character varying
+benchmark_sessions|total_items|integer|YES|
+benchmark_sessions|processed_items|integer|NO|0
+benchmark_sessions|started_at|timestamp without time zone|YES|
+benchmark_sessions|completed_at|timestamp without time zone|YES|
+benchmark_sessions|metadata|jsonb|YES|'{}'::jsonb
+benchmark_sessions|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+benchmark_sessions|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+cache|key|character varying|NO|
+cache|value|text|NO|
+cache|expiration|bigint|NO|
+cache_locks|key|character varying|NO|
+cache_locks|owner|character varying|NO|
+cache_locks|expiration|bigint|NO|
+cleaned_outputs|id|uuid|NO|
+cleaned_outputs|processed_output_id|uuid|NO|
+cleaned_outputs|source_file_id|uuid|NO|
+cleaned_outputs|cleaning_prompt_id|uuid|NO|
+cleaned_outputs|model_id|integer|YES|
+cleaned_outputs|content_text|text|YES|
+cleaned_outputs|content_json|jsonb|YES|
+cleaned_outputs|storage_path|text|YES|
+cleaned_outputs|content_hash|character varying|YES|
+cleaned_outputs|cleaning_type|character varying|YES|
+cleaned_outputs|quality_score|numeric|YES|
+cleaned_outputs|is_human_approved|boolean|NO|false
+cleaned_outputs|human_approved_by|uuid|YES|
+cleaned_outputs|human_approved_at|timestamp without time zone|YES|
+cleaned_outputs|version_number|integer|NO|1
+cleaned_outputs|superseded_by_id|uuid|YES|
+cleaned_outputs|is_latest|boolean|NO|true
+cleaned_outputs|processing_metadata|jsonb|YES|'{}'::jsonb
+cleaned_outputs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+cleaned_outputs|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+cleaned_outputs|deleted_at|timestamp without time zone|YES|
+dataset_items|id|uuid|NO|
+dataset_items|dataset_id|uuid|NO|
+dataset_items|source_file_id|uuid|NO|
+dataset_items|input_output_id|uuid|YES|
+dataset_items|input_cleaned_id|uuid|YES|
+dataset_items|ground_truth_id|uuid|YES|
+dataset_items|split|character varying|NO|
+dataset_items|sequence_order|integer|YES|
+dataset_items|metadata|jsonb|YES|'{}'::jsonb
+dataset_items|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+datasets|id|uuid|NO|
+datasets|name|character varying|NO|
+datasets|description|text|YES|
+datasets|purpose|character varying|NO|
+datasets|target_model_type|character varying|YES|
+datasets|target_output_type_id|integer|YES|
+datasets|filter_criteria|jsonb|YES|'{}'::jsonb
+datasets|status|character varying|NO|'building'::character varying
+datasets|total_items|integer|NO|0
+datasets|train_count|integer|NO|0
+datasets|validation_count|integer|NO|0
+datasets|test_count|integer|NO|0
+datasets|storage_path|text|YES|
+datasets|created_by|uuid|YES|
+datasets|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+datasets|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+datasets|version_number|integer|NO|1
+datasets|previous_dataset_id|uuid|YES|
+failed_jobs|id|bigint|NO|nextval('failed_jobs_id_seq'::regclass)
+failed_jobs|uuid|character varying|NO|
+failed_jobs|connection|character varying|NO|
+failed_jobs|queue|character varying|NO|
+failed_jobs|payload|text|NO|
+failed_jobs|exception|text|NO|
+failed_jobs|failed_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+feedback_logs|id|bigint|NO|nextval('feedback_logs_id_seq'::regclass)
+feedback_logs|source_file_id|uuid|YES|
+feedback_logs|processed_output_id|uuid|YES|
+feedback_logs|cleaned_output_id|uuid|YES|
+feedback_logs|trained_model_id|uuid|YES|
+feedback_logs|prompt_id|uuid|YES|
+feedback_logs|model_id|integer|YES|
+feedback_logs|feedback_type|character varying|NO|
+feedback_logs|user_id|character varying|YES|
+feedback_logs|session_id|character varying|YES|
+feedback_logs|comment|text|YES|
+feedback_logs|context|jsonb|YES|'{}'::jsonb
+feedback_logs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+human_ground_truth|id|uuid|NO|
+human_ground_truth|source_file_id|uuid|NO|
+human_ground_truth|output_type_id|integer|NO|
+human_ground_truth|action_id|integer|YES|
+human_ground_truth|content_text|text|YES|
+human_ground_truth|content_json|jsonb|YES|
+human_ground_truth|storage_path|text|YES|
+human_ground_truth|approved_by|uuid|NO|
+human_ground_truth|approved_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+human_ground_truth|approval_notes|text|YES|
+human_ground_truth|confidence_level|character varying|YES|
+human_ground_truth|based_on_output_id|uuid|YES|
+human_ground_truth|based_on_cleaned_id|uuid|YES|
+human_ground_truth|is_active|boolean|NO|true
+human_ground_truth|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+human_ground_truth|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+idempotency_keys|id|bigint|NO|nextval('idempotency_keys_id_seq'::regclass)
+idempotency_keys|api_key_id|uuid|YES|
+idempotency_keys|key|character varying|NO|
+idempotency_keys|route_path|character varying|NO|
+idempotency_keys|reference_id|uuid|NO|
+idempotency_keys|response_status|smallint|NO|
+idempotency_keys|expires_at|timestamp without time zone|NO|
+idempotency_keys|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+integration_events|id|bigint|NO|nextval('integration_events_id_seq'::regclass)
+integration_events|service_id|integer|YES|
+integration_events|reference_type|character varying|NO|
+integration_events|reference_id|uuid|NO|
+integration_events|external_job_id|character varying|YES|
+integration_events|event_type|character varying|NO|
+integration_events|payload|jsonb|YES|'{}'::jsonb
+integration_events|received_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+integration_events|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+job_batches|id|uuid|NO|
+job_batches|name|character varying|YES|
+job_batches|master_prompt_id|uuid|YES|
+job_batches|scheduled_for|timestamp without time zone|YES|
+job_batches|estimated_total_tokens|bigint|YES|
+job_batches|estimated_duration_seconds|integer|YES|
+job_batches|actual_total_tokens|bigint|YES|
+job_batches|actual_duration_seconds|integer|YES|
+job_batches|status|character varying|NO|'queued'::character varying
+job_batches|triggered_by|character varying|YES|
+job_batches|completed_at|timestamp without time zone|YES|
+job_batches|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+jobs|id|bigint|NO|nextval('jobs_id_seq'::regclass)
+jobs|queue|character varying|NO|
+jobs|payload|text|NO|
+jobs|attempts|smallint|NO|
+jobs|reserved_at|integer|YES|
+jobs|available_at|integer|NO|
+jobs|created_at|integer|NO|
+metadata_schemas|id|uuid|NO|
+metadata_schemas|name|character varying|NO|
+metadata_schemas|scope|character varying|NO|'global'::character varying
+metadata_schemas|schema|jsonb|YES|'{}'::jsonb
+metadata_schemas|is_active|boolean|NO|true
+metadata_schemas|created_at|timestamp without time zone|YES|
+metadata_schemas|updated_at|timestamp without time zone|YES|
+migrations|id|integer|NO|nextval('migrations_id_seq'::regclass)
+migrations|migration|character varying|NO|
+migrations|batch|integer|NO|
+model_benchmark_metrics|id|uuid|NO|
+model_benchmark_metrics|model_evaluation_id|uuid|NO|
+model_benchmark_metrics|metric_name|character varying|NO|
+model_benchmark_metrics|metric_prompt_id|uuid|YES|
+model_benchmark_metrics|score|numeric|YES|
+model_benchmark_metrics|judge_model_id|integer|YES|
+model_benchmark_metrics|details|jsonb|YES|'{}'::jsonb
+model_benchmark_metrics|evaluated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+model_benchmark_metrics|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+model_evaluations|id|uuid|NO|
+model_evaluations|trained_model_id|uuid|NO|
+model_evaluations|benchmark_session_id|uuid|YES|
+model_evaluations|evaluation_type|character varying|YES|
+model_evaluations|overall_score|numeric|YES|
+model_evaluations|metrics|jsonb|YES|'{}'::jsonb
+model_evaluations|baseline_model_id|uuid|YES|
+model_evaluations|improvement_percent|numeric|YES|
+model_evaluations|is_better_than_baseline|boolean|YES|
+model_evaluations|judge_model_id|integer|YES|
+model_evaluations|judge_prompt_id|uuid|YES|
+model_evaluations|details|jsonb|YES|'{}'::jsonb
+model_evaluations|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+model_evaluations|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+model_releases|id|uuid|NO|
+model_releases|trained_model_id|uuid|NO|
+model_releases|version|character varying|NO|
+model_releases|status|character varying|NO|'draft'::character varying
+model_releases|approved_by|uuid|YES|
+model_releases|approved_at|timestamp without time zone|YES|
+model_releases|rejection_reason|text|YES|
+model_releases|release_notes|text|YES|
+model_releases|performance_summary|jsonb|YES|'{}'::jsonb
+model_releases|deployed_at|timestamp without time zone|YES|
+model_releases|retired_at|timestamp without time zone|YES|
+model_releases|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+model_releases|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+models|id|bigint|NO|nextval('models_id_seq'::regclass)
+models|code|character varying|NO|
+models|name_fa|character varying|YES|
+models|provider|character varying|YES|
+models|model_type|character varying|YES|
+models|version|character varying|YES|
+models|endpoint|text|YES|
+models|context_window|integer|YES|
+models|is_active|boolean|NO|true
+models|metadata|jsonb|YES|'{}'::jsonb
+models|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+output_types|id|bigint|NO|nextval('output_types_id_seq'::regclass)
+output_types|code|character varying|NO|
+output_types|name_fa|character varying|NO|
+output_types|description|text|YES|
+output_types|output_format|character varying|YES|
+output_types|json_schema|jsonb|YES|
+output_types|supports_chunk|boolean|NO|false
+output_types|is_active|boolean|NO|true
+output_types|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+password_reset_tokens|email|character varying|NO|
+password_reset_tokens|token|character varying|NO|
+password_reset_tokens|created_at|timestamp without time zone|YES|
+processed_outputs|id|uuid|NO|
+processed_outputs|job_id|uuid|NO|
+processed_outputs|source_file_id|uuid|NO|
+processed_outputs|output_type_id|integer|NO|
+processed_outputs|action_id|integer|NO|
+processed_outputs|model_id|integer|YES|
+processed_outputs|prompt_id|uuid|YES|
+processed_outputs|content_text|text|YES|
+processed_outputs|content_json|jsonb|YES|
+processed_outputs|storage_path|text|YES|
+processed_outputs|content_hash|character varying|YES|
+processed_outputs|chunk_refs|jsonb|YES|'[]'::jsonb
+processed_outputs|token_count|integer|YES|
+processed_outputs|char_count|integer|YES|
+processed_outputs|quality_score|numeric|YES|
+processed_outputs|is_human_approved|boolean|NO|false
+processed_outputs|human_approved_by|uuid|YES|
+processed_outputs|human_approved_at|timestamp without time zone|YES|
+processed_outputs|human_notes|text|YES|
+processed_outputs|version_number|integer|NO|1
+processed_outputs|superseded_by_id|uuid|YES|
+processed_outputs|is_latest|boolean|NO|true
+processed_outputs|processing_metadata|jsonb|YES|'{}'::jsonb
+processed_outputs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+processed_outputs|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+processed_outputs|deleted_at|timestamp without time zone|YES|
+projects|id|uuid|NO|
+projects|name|character varying|NO|
+projects|description|text|YES|
+projects|is_active|boolean|NO|true
+projects|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+projects|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+prompts|id|uuid|NO|
+prompts|family_id|uuid|NO|
+prompts|name|character varying|NO|
+prompts|version|character varying|NO|
+prompts|content|text|NO|
+prompts|content_hash|character varying|NO|
+prompts|prompt_type|character varying|NO|
+prompts|purpose|text|YES|
+prompts|target_output_type_id|bigint|YES|
+prompts|target_action_id|integer|YES|
+prompts|parent_prompt_id|uuid|YES|
+prompts|is_active|boolean|NO|true
+prompts|tags|jsonb|YES|
+prompts|metadata|jsonb|YES|'{}'::jsonb
+prompts|created_by|uuid|YES|
+prompts|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+prompts|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+prompts|deleted_at|timestamp without time zone|YES|
+release_reports|id|uuid|NO|
+release_reports|release_id|uuid|YES|
+release_reports|report_type|character varying|YES|
+release_reports|content|jsonb|NO|
+release_reports|storage_path|text|YES|
+release_reports|generated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+service_call_logs|id|bigint|NO|nextval('service_call_logs_id_seq'::regclass)
+service_call_logs|service_id|integer|YES|
+service_call_logs|source_file_id|uuid|YES|
+service_call_logs|job_id|uuid|YES|
+service_call_logs|endpoint|character varying|YES|
+service_call_logs|http_method|character varying|YES|
+service_call_logs|request_payload|jsonb|YES|
+service_call_logs|response_payload|jsonb|YES|
+service_call_logs|http_status|integer|YES|
+service_call_logs|duration_ms|integer|YES|
+service_call_logs|error_message|text|YES|
+service_call_logs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+service_registry|id|bigint|NO|nextval('service_registry_id_seq'::regclass)
+service_registry|name|character varying|NO|
+service_registry|service_type|character varying|NO|
+service_registry|base_url|text|YES|
+service_registry|api_key_ref|character varying|YES|
+service_registry|endpoints|jsonb|YES|'{}'::jsonb
+service_registry|is_active|boolean|NO|true
+service_registry|health_status|character varying|NO|'unknown'::character varying
+service_registry|last_health_check|timestamp without time zone|YES|
+service_registry|metadata|jsonb|YES|'{}'::jsonb
+service_registry|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+sessions|id|character varying|NO|
+sessions|user_id|bigint|YES|
+sessions|ip_address|character varying|YES|
+sessions|user_agent|text|YES|
+sessions|payload|text|NO|
+sessions|last_activity|integer|NO|
+source_files|id|uuid|NO|
+source_files|external_ref|character varying|YES|
+source_files|file_type|character varying|NO|
+source_files|original_filename|character varying|YES|
+source_files|storage_path|text|NO|
+source_files|mime_type|character varying|YES|
+source_files|file_size_bytes|bigint|YES|
+source_files|checksum_sha256|character varying|YES|
+source_files|duration_seconds|integer|YES|
+source_files|page_count|integer|YES|
+source_files|language|character varying|NO|'fa'::character varying
+source_files|metadata|jsonb|YES|'{}'::jsonb
+source_files|human_approved|boolean|NO|false
+source_files|human_approved_by|uuid|YES|
+source_files|human_approved_at|timestamp without time zone|YES|
+source_files|human_approval_note|text|YES|
+source_files|processing_status|character varying|NO|'pending'::character varying
+source_files|version_number|integer|NO|1
+source_files|superseded_by_id|uuid|YES|
+source_files|is_latest|boolean|NO|true
+source_files|deleted_at|timestamp without time zone|YES|
+source_files|created_by|uuid|YES|
+source_files|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+source_files|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+source_files|metadata_schema_id|uuid|YES|
+source_files|project_id|uuid|YES|
+source_files|source_type_id|integer|YES|
+source_types|id|bigint|NO|nextval('source_types_id_seq'::regclass)
+source_types|code|character varying|NO|
+source_types|label_fa|character varying|YES|
+source_types|description|text|YES|
+source_types|is_active|boolean|NO|true
+source_types|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+trained_models|id|uuid|NO|
+trained_models|training_job_id|uuid|YES|
+trained_models|name|character varying|NO|
+trained_models|version|character varying|NO|
+trained_models|model_type|character varying|YES|
+trained_models|base_model_code|character varying|YES|
+trained_models|storage_path|text|YES|
+trained_models|service_endpoint|text|YES|
+trained_models|status|character varying|NO|'ready'::character varying
+trained_models|metadata|jsonb|YES|'{}'::jsonb
+trained_models|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+trained_models|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+training_jobs|id|uuid|NO|
+training_jobs|dataset_id|uuid|NO|
+training_jobs|service_id|integer|YES|
+training_jobs|external_job_id|character varying|YES|
+training_jobs|base_model_code|character varying|YES|
+training_jobs|training_config|jsonb|YES|'{}'::jsonb
+training_jobs|status|character varying|NO|'queued'::character varying
+training_jobs|progress_percent|integer|NO|0
+training_jobs|estimated_cost_usd|numeric|YES|
+training_jobs|actual_cost_usd|numeric|YES|
+training_jobs|error_message|text|YES|
+training_jobs|started_at|timestamp without time zone|YES|
+training_jobs|completed_at|timestamp without time zone|YES|
+training_jobs|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+training_jobs|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+users|id|bigint|NO|nextval('users_id_seq'::regclass)
+users|name|character varying|NO|
+users|email|character varying|NO|
+users|email_verified_at|timestamp without time zone|YES|
+users|password|character varying|NO|
+users|remember_token|character varying|YES|
+users|created_at|timestamp without time zone|YES|
+users|updated_at|timestamp without time zone|YES|
+v_benchmark_comparison|benchmark_result_id|uuid|YES|
+v_benchmark_comparison|session_name|character varying|YES|
+v_benchmark_comparison|file_ref|character varying|YES|
+v_benchmark_comparison|output_type|character varying|YES|
+v_benchmark_comparison|overall_score|numeric|YES|
+v_benchmark_comparison|quality_rate|numeric|YES|
+v_benchmark_comparison|improvement_percent|numeric|YES|
+v_benchmark_comparison|is_candidate_better|boolean|YES|
+v_benchmark_comparison|metrics|jsonb|YES|
+v_benchmark_comparison|candidate_model|character varying|YES|
+v_benchmark_comparison|baseline_model|character varying|YES|
+v_benchmark_comparison|created_at|timestamp without time zone|YES|
+v_execution_matrix|source_file_id|uuid|YES|
+v_execution_matrix|file_ref|character varying|YES|
+v_execution_matrix|file_type|character varying|YES|
+v_execution_matrix|action_id|bigint|YES|
+v_execution_matrix|action_code|character varying|YES|
+v_execution_matrix|model_id|bigint|YES|
+v_execution_matrix|model_code|character varying|YES|
+v_execution_matrix|prompt_id|uuid|YES|
+v_execution_matrix|prompt_name|character varying|YES|
+v_execution_matrix|prompt_version|character varying|YES|
+v_execution_matrix|output_id|uuid|YES|
+v_execution_matrix|content_hash|character varying|YES|
+v_execution_matrix|quality_score|numeric|YES|
+v_execution_matrix|is_latest|boolean|YES|
+v_execution_matrix|is_human_approved|boolean|YES|
+v_execution_matrix|output_created_at|timestamp without time zone|YES|
+v_execution_matrix|job_status|character varying|YES|
+v_execution_matrix|started_at|timestamp without time zone|YES|
+v_execution_matrix|completed_at|timestamp without time zone|YES|
+v_execution_matrix|actual_cost_usd|numeric|YES|
+v_latest_outputs|id|uuid|YES|
+v_latest_outputs|job_id|uuid|YES|
+v_latest_outputs|source_file_id|uuid|YES|
+v_latest_outputs|output_type_id|integer|YES|
+v_latest_outputs|action_id|integer|YES|
+v_latest_outputs|model_id|integer|YES|
+v_latest_outputs|prompt_id|uuid|YES|
+v_latest_outputs|content_text|text|YES|
+v_latest_outputs|content_json|jsonb|YES|
+v_latest_outputs|storage_path|text|YES|
+v_latest_outputs|content_hash|character varying|YES|
+v_latest_outputs|chunk_refs|jsonb|YES|
+v_latest_outputs|token_count|integer|YES|
+v_latest_outputs|char_count|integer|YES|
+v_latest_outputs|quality_score|numeric|YES|
+v_latest_outputs|is_human_approved|boolean|YES|
+v_latest_outputs|human_approved_by|uuid|YES|
+v_latest_outputs|human_approved_at|timestamp without time zone|YES|
+v_latest_outputs|human_notes|text|YES|
+v_latest_outputs|version_number|integer|YES|
+v_latest_outputs|superseded_by_id|uuid|YES|
+v_latest_outputs|is_latest|boolean|YES|
+v_latest_outputs|processing_metadata|jsonb|YES|
+v_latest_outputs|created_at|timestamp without time zone|YES|
+v_latest_outputs|updated_at|timestamp without time zone|YES|
+v_latest_outputs|deleted_at|timestamp without time zone|YES|
+vector_collection_items|id|uuid|NO|
+vector_collection_items|vector_collection_id|uuid|NO|
+vector_collection_items|source_file_id|uuid|NO|
+vector_collection_items|processed_output_id|uuid|YES|
+vector_collection_items|cleaned_output_id|uuid|YES|
+vector_collection_items|external_vector_id|character varying|YES|
+vector_collection_items|chunk_ref|jsonb|YES|
+vector_collection_items|metadata|jsonb|YES|'{}'::jsonb
+vector_collection_items|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+vector_collections|id|uuid|NO|
+vector_collections|name|character varying|NO|
+vector_collections|description|text|YES|
+vector_collections|vector_db|character varying|NO|'chromadb'::character varying
+vector_collections|external_collection_id|character varying|YES|
+vector_collections|search_mode|character varying|NO|'hybrid'::character varying
+vector_collections|filter_criteria|jsonb|YES|'{}'::jsonb
+vector_collections|status|character varying|NO|'building'::character varying
+vector_collections|total_items|integer|NO|0
+vector_collections|is_active|boolean|NO|true
+vector_collections|created_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+vector_collections|updated_at|timestamp without time zone|NO|CURRENT_TIMESTAMP
+
+
+====================================================================================================
+SECTION 3: ALL FOREIGN KEY RELATIONSHIPS
+Format: table_name | column_name | foreign_table | foreign_column
+====================================================================================================
+
+automation_actions|output_type_id|output_types|id
+automation_flows|output_type_id|output_types|id
+automation_jobs|batch_id|job_batches|id
+automation_jobs|parent_job_id|automation_jobs|id
+automation_jobs|rerun_of_job_id|automation_jobs|id
+cleaned_outputs|superseded_by_id|cleaned_outputs|id
+datasets|previous_dataset_id|datasets|id
+processed_outputs|superseded_by_id|processed_outputs|id
+prompts|parent_prompt_id|prompts|id
+prompts|target_output_type_id|output_types|id
+source_files|metadata_schema_id|metadata_schemas|id
+source_files|project_id|projects|id
+source_files|source_type_id|source_types|id
+source_files|superseded_by_id|source_files|id
+

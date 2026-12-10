@@ -1,0 +1,27 @@
+SELECT 'metadata_schemas' as tbl, count(*) FROM metadata_schemas
+UNION ALL SELECT 'source_files', count(*) FROM source_files
+UNION ALL SELECT 'job_batches', count(*) FROM job_batches
+UNION ALL SELECT 'automation_jobs', count(*) FROM automation_jobs
+UNION ALL SELECT 'processed_outputs', count(*) FROM processed_outputs
+UNION ALL SELECT 'cleaned_outputs', count(*) FROM cleaned_outputs
+UNION ALL SELECT 'prompts', count(*) FROM prompts
+UNION ALL SELECT 'integration_events', count(*) FROM integration_events
+UNION ALL SELECT 'feedback_logs', count(*) FROM feedback_logs
+UNION ALL SELECT 'service_call_logs', count(*) FROM service_call_logs
+UNION ALL SELECT 'vector_collections', count(*) FROM vector_collections
+UNION ALL SELECT 'vector_collection_items', count(*) FROM vector_collection_items
+UNION ALL SELECT 'datasets', count(*) FROM datasets
+UNION ALL SELECT 'dataset_items', count(*) FROM dataset_items
+UNION ALL SELECT 'human_ground_truth', count(*) FROM human_ground_truth
+UNION ALL SELECT 'training_jobs', count(*) FROM training_jobs
+UNION ALL SELECT 'trained_models', count(*) FROM trained_models
+UNION ALL SELECT 'benchmark_sessions', count(*) FROM benchmark_sessions
+UNION ALL SELECT 'benchmark_results', count(*) FROM benchmark_results
+UNION ALL SELECT 'model_evaluations', count(*) FROM model_evaluations
+UNION ALL SELECT 'api_keys', count(*) FROM api_keys
+UNION ALL SELECT 'automation_actions', count(*) FROM automation_actions
+UNION ALL SELECT 'output_types', count(*) FROM output_types
+UNION ALL SELECT 'source_types', count(*) FROM source_types
+UNION ALL SELECT 'models', count(*) FROM models
+UNION ALL SELECT 'service_registry', count(*) FROM service_registry
+ORDER BY 1;

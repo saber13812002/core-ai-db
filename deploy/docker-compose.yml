@@ -1,0 +1,98 @@
+# Core AI Factory — STAGING stack (server52 / 172.30.0.133, host name AI-TOOLS)
+#
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Secrets (DB_PASSWORD, APP_KEY) live in deploy/.env on the server (git-ignored).
+name: core-ai-db-staging
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: core_ai_db_staging
+      POSTGRES_USER: core_ai
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U core_ai -d core_ai_db_staging"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+    ports:
+      # host loopback only — for psql debugging, not for clients
+      - "127.0.0.1:55440:5432"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: core-ai-db-staging:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: &app-env
+      APP_ENV: staging
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY}
+      APP_URL: http://172.30.0.133:8160
+      APP_LOCALE: fa
+      APP_FALLBACK_LOCALE: en
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: core_ai_db_staging
+      DB_USERNAME: core_ai
+      DB_PASSWORD: ${DB_PASSWORD}
+      SESSION_DRIVER: redis
+      SESSION_LIFETIME: "120"
+      QUEUE_CONNECTION: redis
+      CACHE_STORE: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      LOG_CHANNEL: stack
+      LOG_LEVEL: info
+    volumes:
+      - storage:/var/www/html/storage
+    ports:
+      - "8160:80"
+
+  worker:
+    image: core-ai-db-staging:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      ROLE: worker
+    volumes:
+      - storage:/var/www/html/storage
+
+  swagger:
+    image: swaggerapi/swagger-ui:latest
+    restart: unless-stopped
+    environment:
+      SWAGGER_JSON: http://172.30.0.133:8160/openapi.json
+    ports:
+      - "8161:8080"
+
+volumes:
+  dbdata:
+  storage:

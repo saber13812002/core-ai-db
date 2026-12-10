@@ -1,0 +1,22 @@
+apiVersion: 1
+datasources:
+  # Core AI DB (staging) — read-only Grafana access to the core_ai_db_staging
+  # Postgres database (server 133 / AI-TOOLS). Container-to-container DNS:
+  # the db container is `core-ai-db-staging-db-1` in the core-ai-db-staging
+  # compose project on the 133 host.
+  - name: Core AI DB (staging)
+    uid: core-ai-db
+    type: postgres
+    access: proxy
+    url: core-ai-db-staging-db-1:5432
+    database: core_ai_db_staging
+    user: grafana_ro
+    secureJsonData:
+      password: 'coreAIGrafanaRo2026'
+    isDefault: false
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 2
+      maxIdleConns: 1

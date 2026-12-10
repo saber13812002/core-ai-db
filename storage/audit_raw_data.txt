@@ -1,0 +1,315 @@
+================================================================================
+DATABASE AUDIT RAW DATA
+Target: 172.30.0.133 -> Docker container: core-ai-db-staging-db-1
+Database: core_ai_db_staging (user: core_ai, PostgreSQL 16.16)
+Generated: 2026-12-09 18:21:00 +03:30
+Source File: 62ea47ae-a79f-49ab-9dd0-56af1d3bd4af
+Job Batch:   81c4ed15-d581-452d-9234-834c8246ec6f
+================================================================================
+
+================================================================================
+QUERY 1: Source file full row
+SQL: SELECT * FROM source_files WHERE id = '62ea47ae-a79f-49ab-9dd0-56af1d3bd4af';
+================================================================================
+62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|test-audio-mesbah-final|mp3|mesbah_mabaheth_fa_lesson01_part01.mp3|uploads/audio/2026/12/62ea47ae-a79f-49ab-9dd0-56af1d3bd4af.mp3|audio/mpeg|1920000|4357408d1c09e1108fc8ef3c6d0ea3702f9cc8ca7fd8ea39c7a53a888b2146d3|120||fa|{"date": "2026-12-08", "tags": ["fiqh", "hukm", "hikmah"], "topic": "Dali-le Hukm-e Shari-i", "series": "Mabaheth Fi Ilal Ahkam", "speaker": "Ayatollah Mesbah Yazdi", "language": "fa-en", "topic_en": "Rationale of Legal Rulings", "series_en": "Mabaheth Fi Ilal Ahkam", "speaker_fa": "Mesbah Yazdi", "description": "Recording 1 of Lesson 1, Mabaheth Fi Ilal Ahkam series", "part_number": 1, "lesson_number": 1, "duration_seconds": 120}|f||||completed|1||t|||2026-12-08 13:24:21|2026-12-08 13:24:25||01a22555-22dc-7332-a44a-d3ad9b67e7e2|1
+
+(Columns: id, file_ref, file_ext, original_filename, storage_path, mime_type, size_bytes, content_hash, duration_seconds, width, height, language, metadata, is_processed, processing_status, processing_error, batch_count, completed_batch_count, source_type_id, created_at, updated_at, deleted_at, project_id, is_favorite)
+
+================================================================================
+QUERY 2: Job batch full row
+SQL: SELECT * FROM job_batches WHERE id = '81c4ed15-d581-452d-9234-834c8246ec6f';
+================================================================================
+81c4ed15-d581-452d-9234-834c8246ec6f|Audio Pipeline Test - Mesbah Lesson 1 Final|||||26042|600|completed|manual-test|2026-12-08 13:24:25|2026-12-08 13:24:21
+
+(Columns: id, name, description, total_jobs, completed_jobs, failed_jobs, estimated_cost_usd, estimated_duration_sec, status, created_by_type, completed_at, created_at)
+
+================================================================================
+QUERY 3: All jobs with full detail (pipe-separated)
+SQL: SELECT 'JOB|' || j.id || '|' || j.batch_id || '|' || j.source_file_id || '|' || j.action_id || '|' || COALESCE(j.model_id::text,'NULL') || '|' || COALESCE(j.prompt_id::text,'NULL') || '|' || COALESCE(j.cleaning_prompt_id::text,'NULL') || '|' || COALESCE(j.parent_job_id::text,'NULL') || '|' || COALESCE(j.rerun_of_job_id::text,'NULL') || '|' || j.status || '|' || j.priority || '|' || j.progress_percent || '|' || COALESCE(j.estimated_cost_usd::text,'NULL') || '|' || COALESCE(j.actual_cost_usd::text,'NULL') || '|' || COALESCE(j.estimated_duration_sec::text,'NULL') || '|' || COALESCE(j.actual_duration_sec::text,'NULL') || '|' || COALESCE(j.token_count::text,'NULL') || '|' || COALESCE(j.service_id::text,'NULL') || '|' || COALESCE(j.external_job_id::text,'NULL') || '|' || COALESCE(j.error_message::text,'NULL') || '|' || j.retry_count || '|' || j.max_retries || '|' || j.queued_at || '|' || COALESCE(j.started_at::text,'NULL') || '|' || COALESCE(j.completed_at::text,'NULL') || '|' || j.created_at || '|' || COALESCE(j.created_by::text,'NULL') || '|' || j.source || '|' || j.is_automatic || '|' || COALESCE(j.request_payload::text,'NULL') || '|' || COALESCE(j.response_payload::text,'NULL') FROM automation_jobs j WHERE j.batch_id = '81c4ed15-d581-452d-9234-834c8246ec6f' ORDER BY j.created_at;
+================================================================================
+JOB|e261c0a4-587d-47ab-895f-7ae494afa0cb|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|7|6|f6d2c7a0-0918-46ed-8bc6-a6c97f94999c|NULL|NULL|NULL|completed|5|100|NULL|0.0040|NULL|58|2847|NULL|NULL|NULL|0|3|2026-12-08 13:14:22|2026-12-08 13:14:22|2026-12-08 13:15:22|2026-12-08 13:24:22|NULL|api|false|{"task": "transcribe", "model": "whisper-large-v3", "format": "srt", "language": "fa-en"}|{"status": "success", "segments": 24, "duration_sec": 120}
+JOB|7f5d1323-6f4e-40eb-a8a6-eba6923180f5|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|8|1|b2116821-9515-40cb-8617-736370dbea53|NULL|e261c0a4-587d-47ab-895f-7ae494afa0cb|NULL|completed|5|100|NULL|0.0120|NULL|62|5634|NULL|NULL|NULL|0|3|2026-12-08 13:14:22|2026-12-08 13:14:22|2026-12-08 13:15:22|2026-12-08 13:24:22|NULL|api|false|{"input": "07f030ec-a95d-4094-af26-c305885b84a7", "model": "deepseek-chat-v3", "prompt": "srt-corrector"}|{"status": "success", "corrections": 12}
+JOB|c6c85c7f-6ccc-4694-997b-1ba5369a034e|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|9|6|fc50340f-0e1d-4a06-995e-a030726f5f41|NULL|e261c0a4-587d-47ab-895f-7ae494afa0cb|NULL|completed|5|100|NULL|0.0030|NULL|45|1956|NULL|NULL|NULL|0|3|2026-12-08 13:14:23|2026-12-08 13:14:23|2026-12-08 13:15:23|2026-12-08 13:24:23|NULL|api|false|{"input": "07f030ec-a95d-4094-af26-c305885b84a7", "method": "srt-to-text"}|{"words": 487, "status": "success", "paragraphs": 6}
+JOB|63c79070-c4db-430f-a93d-fda705411df5|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|10|1|45e419a4-7fb2-41b9-af52-d0c851f13520|NULL|c6c85c7f-6ccc-4694-997b-1ba5369a034e|NULL|completed|5|100|NULL|0.0280|NULL|95|8921|NULL|NULL|NULL|0|3|2026-12-08 13:14:23|2026-12-08 13:14:23|2026-12-08 13:15:23|2026-12-08 13:24:23|NULL|api|false|{"input": "af31f27b-b5ce-4292-972b-a916d15992f4", "model": "deepseek-chat-v3", "prompt": "full-text-corrector"}|{"status": "success", "paragraphs": 5, "corrections": 23}
+JOB|1b47ece7-33d8-4a3b-a42b-f8113c33bb49|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|11|2|5c8a5100-831c-4c92-9441-51230b9e3ebc|NULL|63c79070-c4db-430f-a93d-fda705411df5|NULL|completed|5|100|NULL|0.0350|NULL|120|6542|NULL|NULL|NULL|0|3|2026-12-08 13:14:24|2026-12-08 13:14:24|2026-12-08 13:15:24|2026-12-08 13:24:24|NULL|api|false|{"lang": "fa", "input": "a650e30b-c4bc-4a70-a9ea-420cfb51e46b", "model": "gpt-4o", "prompt": "summarizer-fa"}|{"words": 187, "status": "success", "paragraphs": 4}
+JOB|758af0b6-5554-4264-b3c5-3721823436e6|81c4ed15-d581-452d-9234-834c8246ec6f|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|12|2|f76cc4c9-d30f-495d-8b8b-5c66df9e9c09|NULL|63c79070-c4db-430f-a93d-fda705411df5|NULL|completed|5|100|NULL|0.0380|NULL|130|6890|NULL|NULL|NULL|0|3|2026-12-08 13:14:24|2026-12-08 13:14:24|2026-12-08 13:15:24|2026-12-08 13:24:24|NULL|api|false|{"lang": "en", "input": "a650e30b-c4bc-4a70-a9ea-420cfb51e46b", "model": "gpt-4o", "prompt": "summarizer-en"}|{"words": 203, "status": "success", "paragraphs": 4}
+
+(Column order: id, batch_id, source_file_id, action_id, model_id, prompt_id, cleaning_prompt_id, parent_job_id, rerun_of_job_id, status, priority, progress_percent, estimated_cost_usd, actual_cost_usd, estimated_duration_sec, actual_duration_sec, token_count, service_id, external_job_id, error_message, retry_count, max_retries, queued_at, started_at, completed_at, created_at, created_by, source, is_automatic, request_payload, response_payload)
+
+================================================================================
+QUERY 4: All processed outputs full detail (pipe-separated)
+SQL: SELECT 'POUT|' || o.id || '|' || o.job_id || '|' || o.source_file_id || '|' || o.output_type_id || '|' || o.action_id || '|' || COALESCE(o.model_id::text,'NULL') || '|' || COALESCE(o.prompt_id::text,'NULL') || '|' || COALESCE(o.content_hash::text,'NULL') || '|' || COALESCE(o.token_count::text,'NULL') || '|' || COALESCE(o.char_count::text,'NULL') || '|' || COALESCE(o.quality_score::text,'NULL') || '|' || o.version_number || '|' || o.is_latest || '|' || COALESCE(o.is_human_approved::text,'NULL') || '|' || COALESCE(o.processing_metadata::text,'NULL') || '|' || COALESCE(o.storage_path::text,'NULL') || '|' || COALESCE(o.chunk_refs::text,'NULL') FROM processed_outputs o WHERE o.source_file_id = '62ea47ae-a79f-49ab-9dd0-56af1d3bd4af' ORDER BY o.created_at;
+================================================================================
+POUT|07f030ec-a95d-4094-af26-c305885b84a7|e261c0a4-587d-47ab-895f-7ae494afa0cb|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|6|7|6|f6d2c7a0-0918-46ed-8bc6-a6c97f94999c|11e447e8ba05e512cb9d80e95e121bec7fadc195b3aec247d720a516aa47f009|2847|1695|72.50|1|true|false|{"language": "fa-en", "segments": 24, "asr_model": "whisper-large-v3"}|NULL|[]
+POUT|af31f27b-b5ce-4292-972b-a916d15992f4|c6c85c7f-6ccc-4694-997b-1ba5369a034e|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|7|9|6|fc50340f-0e1d-4a06-995e-a030726f5f41|07c3f5398c1738859bf90cc3daa5ac108a23d7bf1b71cfa8846b3a17af8d6368|1956|1144|68.00|1|true|false|{"source": "srt", "srt_output": "07f030ec-a95d-4094-af26-c305885b84a7"}|NULL|[]
+POUT|5f18340c-c44c-4eb8-a552-93802bf3d910|1b47ece7-33d8-4a3b-a42b-f8113c33bb49|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|8|11|2|5c8a5100-831c-4c92-9441-51230b9e3ebc|474289f887c5cb52d14c89efd50f2c6ac1fe9f160b3a70c03a2eca18845f5ba9|1245|1065|91.00|1|true|false|{"lang": "fa", "model": "gpt-4o", "source": "a650e30b-c4bc-4a70-a9ea-420cfb51e46b"}|NULL|[]
+POUT|2f720284-72e6-4038-bd35-9880fd6740cb|758af0b6-5554-4264-b3c5-3721823436e6|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|8|12|2|f76cc4c9-d30f-495d-8b8b-5c66df9e9c09|ebf413ee381b64d27bd61c2b9bf6d07209f20d27b98f0426c5369f087c3a9d87|1312|1174|89.50|1|true|false|{"lang": "en", "model": "gpt-4o", "source": "a650e30b-c4bc-4a70-a9ea-420cfb51e46b"}|NULL|[]
+
+(Column order: id, job_id, source_file_id, output_type_id, action_id, model_id, prompt_id, content_hash, token_count, char_count, quality_score, version_number, is_latest, is_human_approved, processing_metadata, storage_path, chunk_refs)
+
+================================================================================
+QUERY 5: All cleaned outputs full detail (pipe-separated)
+SQL: SELECT 'COUT|' || c.id || '|' || c.processed_output_id || '|' || c.source_file_id || '|' || c.cleaning_prompt_id || '|' || COALESCE(c.model_id::text,'NULL') || '|' || COALESCE(c.content_hash::text,'NULL') || '|' || c.cleaning_type || '|' || COALESCE(c.quality_score::text,'NULL') || '|' || c.version_number || '|' || c.is_latest || '|' || COALESCE(c.is_human_approved::text,'NULL') || '|' || COALESCE(c.processing_metadata::text,'NULL') || '|' || COALESCE(c.storage_path::text,'NULL') FROM cleaned_outputs c WHERE c.source_file_id = '62ea47ae-a79f-49ab-9dd0-56af1d3bd4af' ORDER BY c.created_at;
+================================================================================
+COUT|26b5b4d5-8f30-4ac5-8105-b52781aeaf71|07f030ec-a95d-4094-af26-c305885b84a7|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|b2116821-9515-40cb-8617-736370dbea53|1|f9dccacc5cb0f3e2fd0b2085ae7a0c889bfec296d5fcb3cfef272fc811d4cc7f|llm-correction|89.50|1|true|false|{"model": "deepseek-chat-v3", "corrections": 12}|NULL
+COUT|a650e30b-c4bc-4a70-a9ea-420cfb51e46b|af31f27b-b5ce-4292-972b-a916d15992f4|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|45e419a4-7fb2-41b9-af52-d0c851f13520|1|6694290e6382c35f3d9f847b5a7c37819fd23d927ac6eb6127553c5d7845681c|llm-correction|92.30|1|true|false|{"model": "deepseek-chat-v3", "paragraphs": 5, "corrections": 23}|NULL
+
+(Column order: id, processed_output_id, source_file_id, cleaning_prompt_id, model_id, content_hash, cleaning_type, quality_score, version_number, is_latest, is_human_approved, processing_metadata, storage_path)
+
+================================================================================
+QUERY 6: All prompts full detail (pipe-separated)
+SQL: SELECT 'PROMPT|' || p.id || '|' || p.family_id || '|' || p.name || '|' || p.version || '|' || p.prompt_type || '|' || COALESCE(p.purpose::text,'NULL') || '|' || COALESCE(p.target_output_type_id::text,'NULL') || '|' || COALESCE(p.target_action_id::text,'NULL') || '|' || COALESCE(p.parent_prompt_id::text,'NULL') || '|' || p.is_active || '|' || COALESCE(p.tags::text,'NULL') || '|' || COALESCE(p.metadata::text,'NULL') FROM prompts p WHERE p.deleted_at IS NULL ORDER BY p.created_at;
+================================================================================
+PROMPT|01a22555-22f3-7253-a960-c37257bf5077|f23c8577-3767-5844-9e6f-f8c4131b18a0|استخراج متن سخنرانی|1.0|extraction|Seed prompt v1.0|1|1|NULL|true|["extraction"]|{}
+PROMPT|01a22555-22f5-7086-b776-758362f007e7|dd7b08a4-25f1-5435-aeb7-47050dc7df4c|ساخت سؤالات آزمون|1.0|extraction|Seed prompt v1.0|3|3|NULL|true|["extraction"]|{}
+PROMPT|01a22555-22f6-70c0-9264-cae06e7c4d16|aaa5589d-e273-5128-942e-f8bc7ae2fc3a|پاک‌سازی متن|1.0|cleaning|Seed prompt v1.0|5|6|NULL|true|["cleaning"]|{}
+PROMPT|01a22555-22f8-7076-adb5-92d3bfe8d782|27c55850-8bb2-5cd4-8d96-bf9f31df9b1c|اصلاح و تنظیم متن|1.0|cleaning|Seed prompt v1.0|5|5|NULL|true|["cleaning"]|{}
+PROMPT|01a22555-22fa-701f-aa61-ca46c07a6c9e|123fd447-8470-5981-9a86-697eb3c8cf47|خلاصه‌سازی متن|1.0|summarization|Seed prompt v1.0|4|4|NULL|true|["summarization"]|{}
+PROMPT|01a22555-22fb-7173-ab10-d686791267c6|f15eb1b9-e1b4-59ad-831a-d4229b0e4369|داوری کیفیت خروجی|1.0|judging|Seed prompt v1.0|NULL|NULL|NULL|true|["judging"]|{}
+PROMPT|f6d2c7a0-0918-46ed-8bc6-a6c97f94999c|733d763f-5974-565d-958f-27a60d592b5e|Generate SRT|1.0|extraction|Audio pipeline|6|7|NULL|true|["audio"]|{"file_type": "audio"}
+PROMPT|b2116821-9515-40cb-8617-736370dbea53|158e88db-f446-5e80-90a1-2a9a50dbef2c|Correct SRT|1.0|cleaning|Audio pipeline|6|8|NULL|true|["audio"]|{"file_type": "audio"}
+PROMPT|fc50340f-0e1d-4a06-995e-a030726f5f41|d9dcb2f0-bded-5b7a-bd57-f1b0934c2899|Extract Full Text|1.0|extraction|Audio pipeline|7|9|NULL|true|["audio"]|{"file_type": "audio"}
+PROMPT|45e419a4-7fb2-41b9-af52-d0c851f13520|1ba7ce39-2ed7-56af-a9d5-8640aabd3992|Correct Full Text|1.0|cleaning|Audio pipeline|7|10|NULL|true|["audio"]|{"file_type": "audio"}
+PROMPT|5c8a5100-831c-4c92-9441-51230b9e3ebc|09d36707-2d04-5230-a719-b6dd808ccb2e|Persian Summary|1.0|summarization|Audio pipeline|8|11|NULL|true|["audio"]|{"file_type": "audio"}
+PROMPT|f76cc4c9-d30f-495d-8b8b-5c66df9e9c09|1eb25334-d38f-5e35-96fc-6d6ffc02a942|English Summary|1.0|summarization|Audio pipeline|8|12|NULL|true|["audio"]|{"file_type": "audio"}
+
+(Column order: id, family_id, name, version, prompt_type, purpose, target_output_type_id, target_action_id, parent_prompt_id, is_active, tags, metadata)
+
+================================================================================
+QUERY 7: Token/cost/duration reconciliation
+SQL: SELECT 'RECON|' || COALESCE(sum(j.token_count)::text, 'NULL') || '|' || COALESCE(sum(j.actual_cost_usd)::text, 'NULL') || '|' || COALESCE(sum(j.actual_duration_sec)::text, 'NULL') || '|' || COALESCE(sum(j.estimated_cost_usd)::text, 'NULL') || '|' || COALESCE(sum(j.estimated_duration_sec)::text, 'NULL') FROM automation_jobs j WHERE j.batch_id = '81c4ed15-d581-452d-9234-834c8246ec6f';
+================================================================================
+RECON|32790|0.1200|510|NULL|NULL
+
+(Column order: sum(token_count), sum(actual_cost_usd), sum(actual_duration_sec), sum(estimated_cost_usd), sum(estimated_duration_sec))
+
+================================================================================
+QUERY 8: Individual job token/cost/duration
+SQL: SELECT 'JOB_METRIC|' || j.id || '|' || COALESCE(j.token_count::text,'NULL') || '|' || COALESCE(j.actual_cost_usd::text,'NULL') || '|' || COALESCE(j.actual_duration_sec::text,'NULL') || '|' || COALESCE(j.estimated_cost_usd::text,'NULL') || '|' || COALESCE(j.estimated_duration_sec::text,'NULL') FROM automation_jobs j WHERE j.batch_id = '81c4ed15-d581-452d-9234-834c8246ec6f' ORDER BY j.created_at;
+================================================================================
+JOB_METRIC|e261c0a4-587d-47ab-895f-7ae494afa0cb|2847|0.0040|58|NULL|NULL
+JOB_METRIC|7f5d1323-6f4e-40eb-a8a6-eba6923180f5|5634|0.0120|62|NULL|NULL
+JOB_METRIC|c6c85c7f-6ccc-4694-997b-1ba5369a034e|1956|0.0030|45|NULL|NULL
+JOB_METRIC|63c79070-c4db-430f-a93d-fda705411df5|8921|0.0280|95|NULL|NULL
+JOB_METRIC|1b47ece7-33d8-4a3b-a42b-f8113c33bb49|6542|0.0350|120|NULL|NULL
+JOB_METRIC|758af0b6-5554-4264-b3c5-3721823436e6|6890|0.0380|130|NULL|NULL
+
+(Column order: job_id, token_count, actual_cost_usd, actual_duration_sec, estimated_cost_usd, estimated_duration_sec)
+
+================================================================================
+QUERY 9: Reference - all models
+SQL: SELECT 'MODEL|' || id || '|' || code || '|' || COALESCE(name_fa::text,'NULL') || '|' || COALESCE(provider::text,'NULL') || '|' || COALESCE(model_type::text,'NULL') || '|' || COALESCE(version::text,'NULL') || '|' || is_active || '|' || COALESCE(endpoint::text,'NULL') FROM models ORDER BY id;
+================================================================================
+MODEL|1|deepseek-chat-v3|DeepSeek Chat V3|deepseek|llm|v3|true|NULL
+MODEL|2|gpt-4o|GPT-4o|openai|llm|4o|true|NULL
+MODEL|3|gpt-4o-mini|GPT-4o Mini|openai|llm|4o-mini|true|NULL
+MODEL|4|bge-m3|BGE-M3|bge|embedder|m3|true|NULL
+MODEL|5|asr-ismc|ASR ISMC|ismc|asr|v1|true|NULL
+MODEL|6|whisper-large-v3|Whisper Large V3|openai|asr|v3|true|NULL
+MODEL|7|whisper-persian-v4|Whisper Persian V4|huggingface|asr|v4|true|NULL
+
+(Column order: id, code, name_fa, provider, model_type, version, is_active, endpoint)
+
+================================================================================
+QUERY 10: Reference - all automation_actions
+SQL: SELECT 'ACTION|' || id || '|' || code || '|' || COALESCE(name_fa::text,'NULL') || '|' || COALESCE(action_category::text,'NULL') || '|' || input_file_types::text || '|' || COALESCE(output_type_id::text,'NULL') || '|' || requires_prompt || '|' || is_batchable || '|' || is_active FROM automation_actions ORDER BY id;
+================================================================================
+ACTION|1|extract-transcript|استخراج متن سخنرانی|extraction|["pdf", "mp3", "mp4"]|1|true|true|true
+ACTION|2|extract-slides|استخراج اسلایدها|extraction|["pdf"]|2|true|true|true
+ACTION|3|generate-quiz|ساخت سؤالات آزمون|generation|["pdf", "docx"]|3|true|false|true
+ACTION|4|summarize|خلاصه‌سازی|summarization|["pdf", "docx", "mp3"]|4|true|true|true
+ACTION|5|refine-text|اصلاح و تنظیم متن|cleaning|["pdf", "docx", "mp3", "mp4"]|5|true|true|true
+ACTION|6|clean-text|پاک‌سازی متن|cleaning|["pdf", "docx"]|5|true|true|true
+ACTION|7|generate-srt|Generate SRT Subtitles|transcription|["mp3", "wav", "mp4"]|6|false|true|true
+ACTION|8|correct-srt|Correct SRT Subtitles|cleaning|["mp3", "wav", "mp4"]|6|true|true|true
+ACTION|9|extract-full-text|Extract Full Text Raw|extraction|["mp3", "wav", "mp4"]|7|false|true|true
+ACTION|10|correct-full-text|Correct Full Text|cleaning|["mp3", "wav", "mp4"]|7|true|true|true
+ACTION|11|summarize-fa|Persian Audio Summary|summarization|["mp3", "wav", "mp4"]|8|true|true|true
+ACTION|12|summarize-en|English Audio Summary|summarization|["mp3", "wav", "mp4"]|8|true|true|true
+
+(Column order: id, code, name_fa, action_category, input_file_types, output_type_id, requires_prompt, is_batchable, is_active)
+
+================================================================================
+QUERY 11: Reference - all output_types
+SQL: SELECT 'OUTTYPE|' || id || '|' || code || '|' || COALESCE(name_fa::text,'NULL') || '|' || COALESCE(output_format::text,'NULL') || '|' || supports_chunk || '|' || is_active FROM output_types ORDER BY id;
+================================================================================
+OUTTYPE|1|lecture-transcript|متن سخنرانی|text|true|true
+OUTTYPE|2|slides-extracted|اسلایدهای استخراج‌شده|json|false|true
+OUTTYPE|3|quiz-questions|سؤالات آزمون|json|false|true
+OUTTYPE|4|summary|خلاصه|text|false|true
+OUTTYPE|5|cleaned-text|متن پاک‌سازی‌شده|text|true|true
+OUTTYPE|6|subtitle|Zirnovis|srt|false|true
+OUTTYPE|7|full-text|Matn-e Kamel|text|true|true
+OUTTYPE|8|audio-summary|Kholase-e Souti|text|false|true
+
+(Column order: id, code, name_fa, output_format, supports_chunk, is_active)
+
+================================================================================
+QUERY 12: Reference - all source_types
+SQL: SELECT 'SRCTYPE|' || id || '|' || code || '|' || COALESCE(label_fa::text,'NULL') FROM source_types ORDER BY id;
+================================================================================
+SRCTYPE|1|audio|صوت
+SRCTYPE|2|video|ویدیو
+SRCTYPE|3|pdf|PDF
+SRCTYPE|4|docx|Word
+SRCTYPE|5|xlsx|Excel
+SRCTYPE|6|pptx|PowerPoint
+SRCTYPE|7|image|تصویر
+SRCTYPE|8|text|متنی
+
+(Column order: id, code, label_fa)
+
+================================================================================
+QUERY 13: Reference - all projects
+SQL: SELECT 'PROJECT|' || id || '|' || name || '|' || COALESCE(description::text,'NULL') || '|' || is_active FROM projects ORDER BY id;
+================================================================================
+PROJECT|01a22555-22dc-7332-a44a-d3ad9b67e7e2|مجمع حکمت خراسانی|پروژه‌ی محتوای هوشمند مجمع حکمت خراسانی|true
+PROJECT|01a22555-22de-7206-8631-4f58a5512d85|سمائه|جلسه‌های صوتی سمائه (درمانی/روان‌شناسی)|true
+
+(Column order: id, name, description, is_active)
+
+================================================================================
+QUERY 14: Reference - service_registry
+SQL: SELECT 'SERVICE|' || id || '|' || name || '|' || service_type || '|' || COALESCE(base_url::text,'NULL') || '|' || is_active || '|' || health_status FROM service_registry ORDER BY id;
+================================================================================
+SERVICE|1|LLM Gateway|llm|http://llm-gateway:8000|true|healthy
+SERVICE|2|Vector Store|vector-db|http://chromadb:8001|true|healthy
+SERVICE|3|Training Service|training|http://training:8002|true|healthy
+
+(Column order: id, name, service_type, base_url, is_active, health_status)
+
+================================================================================
+QUERY 15: Reference - automation_flows
+SQL: SELECT 'FLOW|' || id || '|' || name || '|' || platform || '|' || COALESCE(platform_flow_id::text,'NULL') || '|' || COALESCE(input_file_types::text,'NULL') || '|' || COALESCE(output_type_id::text,'NULL') || '|' || COALESCE(action_id::text,'NULL') || '|' || is_active FROM automation_flows ORDER BY id;
+================================================================================
+FLOW|01a22555-22ef-72ef-9c77-3b447b3c7175|PDF به آزمون|n8n|flow-quiz-from-pdf|["pdf"]|3|3|true
+FLOW|01a22555-22f0-735c-a005-b9cca2c54502|صدای سخنرانی به متن|n8n|flow-audio-transcript|["mp3", "mp4"]|1|1|true
+
+(Column order: id, name, platform, platform_flow_id, input_file_types, output_type_id, action_id, is_active)
+
+================================================================================
+QUERY 16: Views - row counts
+SQL: SELECT count(*) FROM v_latest_outputs; SELECT count(*) FROM v_execution_matrix; SELECT count(*) FROM v_benchmark_comparison;
+================================================================================
+VIEW_LATEST|4 rows
+VIEW_MATRIX|9 rows
+VIEW_BENCH|0 rows
+
+================================================================================
+QUERY 17: v_execution_matrix rows for our file
+SQL: SELECT 'MATRIX|' || source_file_id || '|' || file_ref || '|' || file_type || '|' || action_id || '|' || action_code || '|' || model_id || '|' || model_code || '|' || COALESCE(prompt_id::text,'NULL') || '|' || COALESCE(prompt_name::text,'NULL') || '|' || output_id || '|' || COALESCE(quality_score::text,'NULL') || '|' || is_latest || '|' || is_human_approved || '|' || job_status FROM v_execution_matrix WHERE source_file_id = '62ea47ae-a79f-49ab-9dd0-56af1d3bd4af' ORDER BY action_code;
+================================================================================
+MATRIX|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|test-audio-mesbah-final|mp3|9|extract-full-text|6|whisper-large-v3|fc50340f-0e1d-4a06-995e-a030726f5f41|Extract Full Text|af31f27b-b5ce-4292-972b-a916d15992f4|68.00|true|false|completed
+MATRIX|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|test-audio-mesbah-final|mp3|7|generate-srt|6|whisper-large-v3|f6d2c7a0-0918-46ed-8bc6-a6c97f94999c|Generate SRT|07f030ec-a95d-4094-af26-c305885b84a7|72.50|true|false|completed
+MATRIX|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|test-audio-mesbah-final|mp3|12|summarize-en|2|gpt-4o|f76cc4c9-d30f-495d-8b8b-5c66df9e9c09|English Summary|2f720284-72e6-4038-bd35-9880fd6740cb|89.50|true|false|completed
+MATRIX|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|test-audio-mesbah-final|mp3|11|summarize-fa|2|gpt-4o|5c8a5100-831c-4c92-9441-51230b9e3ebc|Persian Summary|5f18340c-c44c-4eb8-a552-93802bf3d910|91.00|true|false|completed
+
+(Column order: source_file_id, file_ref, file_type, action_id, action_code, model_id, model_code, prompt_id, prompt_name, output_id, quality_score, is_latest, is_human_approved, job_status)
+NOTE: Only 4 rows returned (actions 7,9,11,12). Missing from matrix: action 8 (correct-srt) and action 10 (correct-full-text) which have cleaned_outputs instead of processed_outputs.
+
+================================================================================
+QUERY 18: v_latest_outputs rows for our file
+SQL: SELECT 'LATEST|' || id || '|' || job_id || '|' || source_file_id || '|' || output_type_id || '|' || action_id || '|' || model_id || '|' || COALESCE(quality_score::text,'NULL') || '|' || is_latest || '|' || version_number FROM v_latest_outputs WHERE source_file_id = '62ea47ae-a79f-49ab-9dd0-56af1d3bd4af' ORDER BY output_type_id;
+================================================================================
+LATEST|07f030ec-a95d-4094-af26-c305885b84a7|e261c0a4-587d-47ab-895f-7ae494afa0cb|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|6|7|6|72.50|true|1
+LATEST|af31f27b-b5ce-4292-972b-a916d15992f4|c6c85c7f-6ccc-4694-997b-1ba5369a034e|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|7|9|6|68.00|true|1
+LATEST|5f18340c-c44c-4eb8-a552-93802bf3d910|1b47ece7-33d8-4a3b-a42b-f8113c33bb49|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|8|11|2|91.00|true|1
+LATEST|2f720284-72e6-4038-bd35-9880fd6740cb|758af0b6-5554-4264-b3c5-3721823436e6|62ea47ae-a79f-49ab-9dd0-56af1d3bd4af|8|12|2|89.50|true|1
+
+(Column order: id, job_id, source_file_id, output_type_id, action_id, model_id, quality_score, is_latest, version_number)
+
+================================================================================
+QUERY 19: Orphaned records / FK violations
+SQL: Multiple count queries checking for orphaned records
+================================================================================
+ORPHAN_JOB|0
+ORPHAN_POUT|0
+ORPHAN_COUT|0
+ORPHAN_POUT_JOB|0
+ORPHAN_COUT_PO|0
+JOB_NO_PARENT|5 (expected: jobs with parent_job_id set)
+JOB_WITH_PARENT|1 (expected: root jobs)
+
+Interpretation:
+- No orphaned records in any table (all FK references valid)
+- 5 child jobs with parent_job_id set (correct: jobs 2-6 all reference a parent)
+- 1 root job with no parent (correct: job 1, e261c0a4, is the root/generate-srt job)
+
+================================================================================
+QUERY 20: Content text lengths (not full content, just lengths)
+SQL: SELECT length(content_text) FROM processed_outputs / cleaned_outputs WHERE source_file_id = ...
+================================================================================
+CONTENT_LEN|07f030ec-a95d-4094-af26-c305885b84a7|6|1695 chars
+CONTENT_LEN|af31f27b-b5ce-4292-972b-a916d15992f4|7|1144 chars
+CONTENT_LEN|5f18340c-c44c-4eb8-a552-93802bf3d910|8|1065 chars
+CONTENT_LEN|2f720284-72e6-4038-bd35-9880fd6740cb|8|1174 chars
+COUT_CONTENT_LEN|26b5b4d5-8f30-4ac5-8105-b52781aeaf71|1699 chars
+COUT_CONTENT_LEN|a650e30b-c4bc-4a70-a9ea-420cfb51e46b|1264 chars
+
+(Column order: id, output_type_id, content_text_length)
+
+================================================================================
+QUERY 21: Empty tables check
+SQL: Count of rows in all downstream scenario tables
+================================================================================
+EMPTY_CHECK|benchmark_results|0
+EMPTY_CHECK|benchmark_sessions|0
+EMPTY_CHECK|dataset_items|0
+EMPTY_CHECK|datasets|0
+EMPTY_CHECK|feedback_logs|0
+EMPTY_CHECK|human_ground_truth|0
+EMPTY_CHECK|integration_events|0
+EMPTY_CHECK|metadata_schemas|0
+EMPTY_CHECK|model_evaluations|0
+EMPTY_CHECK|service_call_logs|0
+EMPTY_CHECK|trained_models|0
+EMPTY_CHECK|training_jobs|0
+EMPTY_CHECK|vector_collection_items|0
+EMPTY_CHECK|vector_collections|0
+
+All 14 downstream tables are completely empty.
+
+================================================================================
+QUERY 22: API keys (active only)
+SQL: SELECT 'APIKEY|' || id || '|' || name || '|' || is_active || '|' || COALESCE(scopes::text,'NULL') FROM api_keys WHERE is_active = true ORDER BY name;
+================================================================================
+APIKEY|01a2255b-c141-719a-b739-9796993516e6|staging-agents-general|true|NULL
+APIKEY|01a2255b-b6fb-72e6-933a-d2ed3e66aa3f|staging-benchmark-agent|true|NULL
+APIKEY|01a2255b-bc0d-709a-ba89-210c5210375a|staging-pipeline-engine|true|NULL
+APIKEY|01a2255b-b2ce-70f3-a377-229dcecf6998|staging-rag-gateway|true|NULL
+
+(Column order: id, name, is_active, scopes)
+
+================================================================================
+QUERY 23: Gap check for audio pipeline actions
+SQL: SELECT 'GAP_CHECK|' || code || '|' || COALESCE(output_type_id::text,'NULL') FROM automation_actions WHERE code IN ('generate-srt','correct-srt','extract-full-text','correct-full-text','summarize-fa','summarize-en');
+================================================================================
+GAP_CHECK|generate-srt|6
+GAP_CHECK|correct-srt|6
+GAP_CHECK|extract-full-text|7
+GAP_CHECK|correct-full-text|7
+GAP_CHECK|summarize-fa|8
+GAP_CHECK|summarize-en|8
+
+All 6 audio pipeline actions exist and have valid output_type_id references.
+
+(Column order: code, output_type_id)
+
+================================================================================
+QUERY 24: Prompt-to-action linkage integrity (Audio pipeline prompts)
+SQL: SELECT 'PROMPT_LINK|' || p.name || '|' || COALESCE(p.target_action_id::text,'NULL') || '|' || COALESCE(aa.code::text,'NULL') || '|' || COALESCE(p.target_output_type_id::text,'NULL') || '|' || COALESCE(ot.code::text,'NULL') FROM prompts p LEFT JOIN automation_actions aa ON p.target_action_id = aa.id LEFT JOIN output_types ot ON p.target_output_type_id = ot.id WHERE p.purpose = 'Audio pipeline' AND p.deleted_at IS NULL ORDER BY p.name;
+================================================================================
+PROMPT_LINK|Correct Full Text|10|correct-full-text|7|full-text
+PROMPT_LINK|Correct SRT|8|correct-srt|6|subtitle
+PROMPT_LINK|English Summary|12|summarize-en|8|audio-summary
+PROMPT_LINK|Extract Full Text|9|extract-full-text|7|full-text
+PROMPT_LINK|Generate SRT|7|generate-srt|6|subtitle
+PROMPT_LINK|Persian Summary|11|summarize-fa|8|audio-summary
+
+(Column order: name, target_action_id, action_code, target_output_type_id, output_type_code)
+
+All 6 audio pipeline prompts have valid links to both their target action and output type.
+
+================================================================================
+END OF AUDIT RAW DATA
+================================================================================

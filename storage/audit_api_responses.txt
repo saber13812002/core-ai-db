@@ -1,0 +1,338 @@
+========================================
+API AUDIT RESPONSES - 2026-12-09
+API Key: sk_live_audit_20261209_34e38efaaba454df
+Base URL: http://172.30.0.133:8160/api/v1
+========================================
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/files/62ea47ae-a79f-49ab-9dd0-56af1d3bd4af
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","external_ref":"test-audio-mesbah-final","file_type":"mp3","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","storage_path":"uploads\/audio\/2026\/12\/62ea47ae-a79f-49ab-9dd0-56af1d3bd4af.mp3","mime_type":"audio\/mpeg","file_size_bytes":1920000,"checksum_sha256":"4357408d1c09e1108fc8ef3c6d0ea3702f9cc8ca7fd8ea39c7a53a888b2146d3","duration_seconds":120,"page_count":null,"language":"fa","metadata":{"date":"2026-12-08","tags":["fiqh","hukm","hikmah"],"topic":"Dali-le Hukm-e Shari-i","series":"Mabaheth Fi Ilal Ahkam","speaker":"Ayatollah Mesbah Yazdi","language":"fa-en","topic_en":"Rationale of Legal Rulings","series_en":"Mabaheth Fi Ilal Ahkam","speaker_fa":"Mesbah Yazdi","description":"Recording 1 of Lesson 1, Mabaheth Fi Ilal Ahkam series","part_number":1,"lesson_number":1,"duration_seconds":120},"metadata_schema_id":null,"metadata_schema":null,"project_id":"01a22555-22dc-7332-a44a-d3ad9b67e7e2","project":{"id":"01a22555-22dc-7332-a44a-d3ad9b67e7e2","name":"\u0645\u062c\u0645\u0639 \u062d\u06a9\u0645\u062a \u062e\u0631\u0627\u0633\u0627\u0646\u06cc"},"source_type_id":1,"source_type":{"id":1,"code":"audio","label_fa":"\u0635\u0648\u062a"},"human_approved":false,"human_approved_by":null,"human_approved_at":null,"human_approval_note":null,"processing_status":"completed","version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"created_by":null,"created_at":"2026-12-08T09:54:21.000000Z","updated_at":"2026-12-08T09:54:25.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/job-batches/81c4ed15-d581-452d-9234-834c8246ec6f
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"81c4ed15-d581-452d-9234-834c8246ec6f","name":"Audio Pipeline Test - Mesbah Lesson 1 Final","master_prompt_id":null,"master_prompt":null,"scheduled_for":null,"estimated_total_tokens":null,"estimated_duration_seconds":null,"actual_total_tokens":26042,"actual_duration_seconds":600,"status":"completed","triggered_by":"manual-test","completed_at":"2026-12-08T09:54:25.000000Z","created_at":"2026-12-08T09:54:21.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/e261c0a4-587d-47ab-895f-7ae494afa0cb
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"e261c0a4-587d-47ab-895f-7ae494afa0cb","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":7,"action":{"id":7,"code":"generate-srt","name_fa":"Generate SRT Subtitles"},"flow_id":null,"flow":null,"model_id":6,"model":{"id":6,"code":"whisper-large-v3"},"prompt_id":"f6d2c7a0-0918-46ed-8bc6-a6c97f94999c","prompt":{"id":"f6d2c7a0-0918-46ed-8bc6-a6c97f94999c","name":"Generate SRT","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":null,"rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0040","actual_duration_sec":58,"token_count":2847,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"task":"transcribe","model":"whisper-large-v3","format":"srt","language":"fa-en"},"response_payload":{"status":"success","segments":24,"duration_sec":120},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:22.000000Z","started_at":"2026-12-08T09:44:22.000000Z","completed_at":"2026-12-08T09:45:22.000000Z","created_at":"2026-12-08T09:54:22.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/7f5d1323-6f4e-40eb-a8a6-eba6923180f5
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"7f5d1323-6f4e-40eb-a8a6-eba6923180f5","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":8,"action":{"id":8,"code":"correct-srt","name_fa":"Correct SRT Subtitles"},"flow_id":null,"flow":null,"model_id":1,"model":{"id":1,"code":"deepseek-chat-v3"},"prompt_id":"b2116821-9515-40cb-8617-736370dbea53","prompt":{"id":"b2116821-9515-40cb-8617-736370dbea53","name":"Correct SRT","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":"e261c0a4-587d-47ab-895f-7ae494afa0cb","rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0120","actual_duration_sec":62,"token_count":5634,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"input":"07f030ec-a95d-4094-af26-c305885b84a7","model":"deepseek-chat-v3","prompt":"srt-corrector"},"response_payload":{"status":"success","corrections":12},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:22.000000Z","started_at":"2026-12-08T09:44:22.000000Z","completed_at":"2026-12-08T09:45:22.000000Z","created_at":"2026-12-08T09:54:22.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/c6c85c7f-6ccc-4694-997b-1ba5369a034e
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"c6c85c7f-6ccc-4694-997b-1ba5369a034e","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":9,"action":{"id":9,"code":"extract-full-text","name_fa":"Extract Full Text Raw"},"flow_id":null,"flow":null,"model_id":6,"model":{"id":6,"code":"whisper-large-v3"},"prompt_id":"fc50340f-0e1d-4a06-995e-a030726f5f41","prompt":{"id":"fc50340f-0e1d-4a06-995e-a030726f5f41","name":"Extract Full Text","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":"e261c0a4-587d-47ab-895f-7ae494afa0cb","rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0030","actual_duration_sec":45,"token_count":1956,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"input":"07f030ec-a95d-4094-af26-c305885b84a7","method":"srt-to-text"},"response_payload":{"words":487,"status":"success","paragraphs":6},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:23.000000Z","started_at":"2026-12-08T09:44:23.000000Z","completed_at":"2026-12-08T09:45:23.000000Z","created_at":"2026-12-08T09:54:23.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/63c79070-c4db-430f-a93d-fda705411df5
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"63c79070-c4db-430f-a93d-fda705411df5","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":10,"action":{"id":10,"code":"correct-full-text","name_fa":"Correct Full Text"},"flow_id":null,"flow":null,"model_id":1,"model":{"id":1,"code":"deepseek-chat-v3"},"prompt_id":"45e419a4-7fb2-41b9-af52-d0c851f13520","prompt":{"id":"45e419a4-7fb2-41b9-af52-d0c851f13520","name":"Correct Full Text","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":"c6c85c7f-6ccc-4694-997b-1ba5369a034e","rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0280","actual_duration_sec":95,"token_count":8921,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"input":"af31f27b-b5ce-4292-972b-a916d15992f4","model":"deepseek-chat-v3","prompt":"full-text-corrector"},"response_payload":{"status":"success","paragraphs":5,"corrections":23},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:23.000000Z","started_at":"2026-12-08T09:44:23.000000Z","completed_at":"2026-12-08T09:45:23.000000Z","created_at":"2026-12-08T09:54:23.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/1b47ece7-33d8-4a3b-a42b-f8113c33bb49
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"1b47ece7-33d8-4a3b-a42b-f8113c33bb49","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":11,"action":{"id":11,"code":"summarize-fa","name_fa":"Persian Audio Summary"},"flow_id":null,"flow":null,"model_id":2,"model":{"id":2,"code":"gpt-4o"},"prompt_id":"5c8a5100-831c-4c92-9441-51230b9e3ebc","prompt":{"id":"5c8a5100-831c-4c92-9441-51230b9e3ebc","name":"Persian Summary","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":"63c79070-c4db-430f-a93d-fda705411df5","rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0350","actual_duration_sec":120,"token_count":6542,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"lang":"fa","input":"a650e30b-c4bc-4a70-a9ea-420cfb51e46b","model":"gpt-4o","prompt":"summarizer-fa"},"response_payload":{"words":187,"status":"success","paragraphs":4},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:24.000000Z","started_at":"2026-12-08T09:44:24.000000Z","completed_at":"2026-12-08T09:45:24.000000Z","created_at":"2026-12-08T09:54:24.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/jobs/758af0b6-5554-4264-b3c5-3721823436e6
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"758af0b6-5554-4264-b3c5-3721823436e6","batch_id":"81c4ed15-d581-452d-9234-834c8246ec6f","source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"action_id":12,"action":{"id":12,"code":"summarize-en","name_fa":"English Audio Summary"},"flow_id":null,"flow":null,"model_id":2,"model":{"id":2,"code":"gpt-4o"},"prompt_id":"f76cc4c9-d30f-495d-8b8b-5c66df9e9c09","prompt":{"id":"f76cc4c9-d30f-495d-8b8b-5c66df9e9c09","name":"English Summary","version":"1.0"},"cleaning_prompt_id":null,"cleaning_prompt":null,"parent_job_id":"63c79070-c4db-430f-a93d-fda705411df5","rerun_reason":null,"rerun_of_job_id":null,"status":"completed","priority":5,"progress_percent":100,"estimated_cost_usd":null,"estimated_duration_sec":null,"actual_cost_usd":"0.0380","actual_duration_sec":130,"token_count":6890,"service_id":null,"service":null,"external_job_id":null,"request_payload":{"lang":"en","input":"a650e30b-c4bc-4a70-a9ea-420cfb51e46b","model":"gpt-4o","prompt":"summarizer-en"},"response_payload":{"words":203,"status":"success","paragraphs":4},"error_message":null,"retry_count":0,"max_retries":3,"queued_at":"2026-12-08T09:44:24.000000Z","started_at":"2026-12-08T09:44:24.000000Z","completed_at":"2026-12-08T09:45:24.000000Z","created_at":"2026-12-08T09:54:24.000000Z","created_by":null,"source":"api","is_automatic":false}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/outputs/07f030ec-a95d-4094-af26-c305885b84a7
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"07f030ec-a95d-4094-af26-c305885b84a7","job_id":"e261c0a4-587d-47ab-895f-7ae494afa0cb","job":{"id":"e261c0a4-587d-47ab-895f-7ae494afa0cb","status":"completed"},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"output_type_id":6,"output_type":{"id":6,"code":"subtitle","name_fa":"Zirnovis"},"action_id":7,"action":{"id":7,"code":"generate-srt"},"model_id":6,"model":{"id":6,"code":"whisper-large-v3"},"prompt_id":"f6d2c7a0-0918-46ed-8bc6-a6c97f94999c","prompt":{"id":"f6d2c7a0-0918-46ed-8bc6-a6c97f94999c","name":"Generate SRT","version":"1.0"},"content_text":"1\n00:00:00,500 --> 00:00:04,200\nBismillah al-Rahman al-Raheem\nSilsileh Mabaheth-e Feghi - Dars-e Awwal\n\n2\n00:00:04,500 --> 00:00:09,800\nAlhamdulillah Rabb al-Alameen\nwa ssalatu ala Nabiymana Mohammad\n\n3\n00:00:10,200 --> 00:00:16,500\nDar jalseye pishin ma shoru kardim\nbe bahs az in masaleye mohem\n\n4\n00:00:16,800 --> 00:00:23,100\nke dali-le hukm-e shari-i chist\n\n5\n00:00:23,400 --> 00:00:29,700\nVa goftim ke hukm-e shari-i ebteres\nast az moreodi ke shar maqdes\n\n6\n00:00:30,000 --> 00:00:36,300\nbe vosileye delalat-e kalam\nya delalat-e afal ya sira\n\n7\n00:00:36,600 --> 00:00:43,900\nbar-e luzum-e amal be amri\nhokm namude ast\n\n8\n00:00:44,200 --> 00:00:50,500\nAlan dar in jalse mikhahim beguyim\nke motlaqan dar fegh-e eslami\n\n9\n00:00:50,800 --> 00:00:57,100\ndali-le hukm-e shari-i chizi joz hekmat\nva masaleh va mofsedeha\n\n10\n00:00:57,400 --> 00:01:03,700\nnamitanad baashad\n\n11\n00:01:04,000 --> 00:01:10,300\nAlbate in be an mianast\nke ma hamishe be hekmat dashtesi nadarim\n\n12\n00:01:10,600 --> 00:01:16,900\nZira mikonad hekmat mokhafi bashad\n\n13\n00:01:17,200 --> 00:01:23,500\nAma asl in ast ke shar\nhar hukmi ra sadare mikoned hattaan hekmati darad\n\n14\n00:01:23,800 --> 00:01:30,100\nNow let me add an English portion\nThe rationale behind legal rulings\n\n15\n00:01:30,400 --> 00:01:36,700\nin Islamic jurisprudence is fundamentally\nbased on wisdom - hikmah -\n\n16\n00:01:37,000 --> 00:01:43,300\nVa dar davam khahim goftam\nke in hekmat shamel-e masaleh\n\n17\n00:01:43,600 --> 00:01:49,900\nva daf-e mofased va mahasen mishavad\n\n18\n00:01:50,200 --> 00:01:56,500\nPas dar har hukmi\nma bayad beporsim hekmat chist\n\n19\n00:01:56,800 --> 00:02:03,100\nVa agar hekmat ra daryaft konim\nfahm-e amigh-tari kahaahim dasht","content_json":null,"storage_path":null,"content_hash":"11e447e8ba05e512cb9d80e95e121bec7fadc195b3aec247d720a516aa47f009","chunk_refs":[],"token_count":2847,"char_count":1695,"quality_score":"72.50","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"human_notes":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"language":"fa-en","segments":24,"asr_model":"whisper-large-v3"},"created_at":"2026-12-08T09:54:22.000000Z","updated_at":"2026-12-08T09:54:22.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/outputs/af31f27b-b5ce-4292-972b-a916d15992f4
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"af31f27b-b5ce-4292-972b-a916d15992f4","job_id":"c6c85c7f-6ccc-4694-997b-1ba5369a034e","job":{"id":"c6c85c7f-6ccc-4694-997b-1ba5369a034e","status":"completed"},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"output_type_id":7,"output_type":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel"},"action_id":9,"action":{"id":9,"code":"extract-full-text"},"model_id":6,"model":{"id":6,"code":"whisper-large-v3"},"prompt_id":"fc50340f-0e1d-4a06-995e-a030726f5f41","prompt":{"id":"fc50340f-0e1d-4a06-995e-a030726f5f41","name":"Extract Full Text","version":"1.0"},"content_text":"Bismillah al-Rahman al-Raheem. Silsileh Mabaheth-e Feghi - Dars-e Awwal.\n\nAlhamdulillah Rabb al-Alameen wa ssalatu ala Nabiymana Mohammad. Dar jalseye pishin ma shoru kardim be bahs az in masaleye mohem ke dali-le hukm-e shari-i chist. Va goftim ke hukm-e shari-i ebteres ast az moreodi ke shar maqdes be vosileye delalat-e kalam ya delalat-e afal ya sira bar-e luzum-e amal be amri hokm namude ast.\n\nAlan dar in jalse mikhahim beguyim ke motlaqan dar fegh-e eslami dali-le hukm-e shari-i chizi joz hekmat va masaleh va mofsedeha namitanad baashad.\n\nAlbate in be an mianast ke ma hamishe be hekmat dashtesi nadarim. Zira mikonad hekmat mokhafi bashad. Ama asl in ast ke shar har hukmi ra sadare mikoned hattaan hekmati darad.\n\nNow let me add an English portion. The rationale behind legal rulings in Islamic jurisprudence is fundamentally based on wisdom - hikmah - which is the universal principle governing all divine legislation.\n\nVa dar davam khahim goftam ke in hekmat shamel-e masaleh va daf-e mofased va mahasen mishavad. Pas dar har hukmi ma bayad beporsim hekmat chist. Va agar hekmat ra daryaft konim fahm-e amigh-tari kahaahim dasht.","content_json":null,"storage_path":null,"content_hash":"07c3f5398c1738859bf90cc3daa5ac108a23d7bf1b71cfa8846b3a17af8d6368","chunk_refs":[],"token_count":1956,"char_count":1144,"quality_score":"68.00","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"human_notes":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"source":"srt","srt_output":"07f030ec-a95d-4094-af26-c305885b84a7"},"created_at":"2026-12-08T09:54:23.000000Z","updated_at":"2026-12-08T09:54:23.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/outputs/5f18340c-c44c-4eb8-a552-93802bf3d910
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"5f18340c-c44c-4eb8-a552-93802bf3d910","job_id":"1b47ece7-33d8-4a3b-a42b-f8113c33bb49","job":{"id":"1b47ece7-33d8-4a3b-a42b-f8113c33bb49","status":"completed"},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"output_type_id":8,"output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"action_id":11,"action":{"id":11,"code":"summarize-fa"},"model_id":2,"model":{"id":2,"code":"gpt-4o"},"prompt_id":"5c8a5100-831c-4c92-9441-51230b9e3ebc","prompt":{"id":"5c8a5100-831c-4c92-9441-51230b9e3ebc","name":"Persian Summary","version":"1.0"},"content_text":"Dar in dars az silsileh Mabaheth-e Feghi, Ayatollah Mesbah Yazdi be barresi-e masaleye benyadine \"dali-le hukm-e shari-i\" pardeh kardeand. Ayand dar ebterade dars, ta'rif-e doghe hukm-e shari-i ra bayan kardeand va soale asli ra motehagh kardeand: shar bar che asasi hukm sadare mikoned?\n\nMahore asli bahs in bud ke dar fegh-e eslami, dali-le motlaq-e hukm-e shari-i, hekmat ast. Shar har hukmi ra sadare mikoned, hattaan bar asase masalehi va daf-e mofsedehi ast. Ama in be mianeye dashtesi-e hamishegi-e ma be in hekmat nist; zira dar bargzi ahkam, hekmat mikonad mokhafi bashad.\n\nNokteye mohemi ke ostad be an ishare kardeand in ast ke hatta agar hekmat-e yek hukm baraye ma mokhafi bashad, asl-e hekmat-mondegi-e shar sabet ast. Ma vazife-e ette'at darim va fahm-e hekmat, budeye digari az fahm-e hukm ast.\n\nDar begheye pay\u0101ni, ostad be zaban-e englisi t\u0101'id kardeand ke hekmat (hikmah) asl-e j\u0101mkonandeye tam\u0101m-e n\u1e93\u0101m-e hoq\u016bq\u012b-e hel\u0101h\u012b ast. Nategheye bahs: dar har hukmi bayad beporsim hekmat chist, zira daryaft-e hekmat be fahm-e amigh-tar-e ahkam mi\u0101njamad.","content_json":null,"storage_path":null,"content_hash":"474289f887c5cb52d14c89efd50f2c6ac1fe9f160b3a70c03a2eca18845f5ba9","chunk_refs":[],"token_count":1245,"char_count":1065,"quality_score":"91.00","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"human_notes":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"lang":"fa","model":"gpt-4o","source":"a650e30b-c4bc-4a70-a9ea-420cfb51e46b"},"created_at":"2026-12-08T09:54:24.000000Z","updated_at":"2026-12-08T09:54:24.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/outputs/2f720284-72e6-4038-bd35-9880fd6740cb
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"2f720284-72e6-4038-bd35-9880fd6740cb","job_id":"758af0b6-5554-4264-b3c5-3721823436e6","job":{"id":"758af0b6-5554-4264-b3c5-3721823436e6","status":"completed"},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3","file_type":"mp3"},"output_type_id":8,"output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"action_id":12,"action":{"id":12,"code":"summarize-en"},"model_id":2,"model":{"id":2,"code":"gpt-4o"},"prompt_id":"f76cc4c9-d30f-495d-8b8b-5c66df9e9c09","prompt":{"id":"f76cc4c9-d30f-495d-8b8b-5c66df9e9c09","name":"English Summary","version":"1.0"},"content_text":"In this first lesson of the series \"Mabaheth Fi Ilal Ahkam\" (Discussions on the Rationales of Legal Rulings), Ayatollah Mesbah Yazdi addresses the fundamental question of what the rationale of a legal ruling is. After defining a legal ruling as that which the Lawgiver indicates through the import of speech, action, or practice, he poses the central question: on what basis does the Lawgiver issue rulings?\n\nThe main argument is that in Islamic jurisprudence, the sole ultimate rationale for any legal ruling is wisdom (hikmah). Every ruling is issued on the basis of some interest (maslahah) to be secured or some harm (mafsadah) to be averted. However, this does not mean we always have access to this wisdom.\n\nThe important point emphasized is that even when the rationale is hidden, the principle of divine wisdom remains established. Our duty of obedience does not depend on grasping the rationale.\n\nIn the concluding section, the scholar states in English that wisdom (hikmah) is the unifying principle of the entire divine legal system. The conclusion: in every ruling, one must ask \"what is the wisdom?\" because grasping the rationale leads to deeper understanding.","content_json":null,"storage_path":null,"content_hash":"ebf413ee381b64d27bd61c2b9bf6d07209f20d27b98f0426c5369f087c3a9d87","chunk_refs":[],"token_count":1312,"char_count":1174,"quality_score":"89.50","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"human_notes":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"lang":"en","model":"gpt-4o","source":"a650e30b-c4bc-4a70-a9ea-420cfb51e46b"},"created_at":"2026-12-08T09:54:24.000000Z","updated_at":"2026-12-08T09:54:24.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/cleaned-outputs/26b5b4d5-8f30-4ac5-8105-b52781aeaf71
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"26b5b4d5-8f30-4ac5-8105-b52781aeaf71","processed_output_id":"07f030ec-a95d-4094-af26-c305885b84a7","processed_output":{"id":"07f030ec-a95d-4094-af26-c305885b84a7","output_type_id":6,"version_number":1},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3"},"cleaning_prompt_id":"b2116821-9515-40cb-8617-736370dbea53","cleaning_prompt":{"id":"b2116821-9515-40cb-8617-736370dbea53","name":"Correct SRT","version":"1.0"},"model_id":1,"model":{"id":1,"code":"deepseek-chat-v3"},"content_text":"1\n00:00:00,500 --> 00:00:04,200\nBismillah al-Rahman al-Raheem\nSilsileh Mabaheth-e Feghi - Dars-e Awwal.\n\n2\n00:00:04,500 --> 00:00:09,800\nAlhamdulillah Rabb al-Alameen\nwa ssalatu ala Nabiymana Mohammad\n\n3\n00:00:10,200 --> 00:00:16,500\nDar jalseye pishin ma shoru kardim\nbe bahs az in masaleye mohem\n\n4\n00:00:16,800 --> 00:00:23,100\nke dali-le hukm-e shari-i chist\n\n5\n00:00:23,400 --> 00:00:29,700\nVa goftim ke hukm-e shari-i ebteres\nast az moreodi ke shar maqdes\n\n6\n00:00:30,000 --> 00:00:36,300\nbe vosileye delalat-e kalam\nya delalat-e afal ya sira\n\n7\n00:00:36,600 --> 00:00:43,900\nbar-e luzum-e amal be amri\nhokm namude ast.\n\n8\n00:00:44,200 --> 00:00:50,500\nAlan dar in jalse mikhahim beguyim\nke motlaqan dar fegh-e eslami\n\n9\n00:00:50,800 --> 00:00:57,100\ndali-le hukm-e shari-i chizi joz hekmat\nva masaleh va mofsedeha\n\n10\n00:00:57,400 --> 00:01:03,700\nnamitanad baashad.\n\n11\n00:01:04,000 --> 00:01:10,300\nAlbate in be an mianast\nke ma hamishe be hekmat dashtesi nadarim\n\n12\n00:01:10,600 --> 00:01:16,900\nZira mikonad hekmat mokhafi bashad\n\n13\n00:01:17,200 --> 00:01:23,500\nAma asl in ast ke shar\nhar hukmi ra sadare mikoned hattaan hekmati darad.\n\n14\n00:01:23,800 --> 00:01:30,100\nNow let me add an English portion\nThe rationale behind legal rulings\n\n15\n00:01:30,400 --> 00:01:36,700\nin Islamic jurisprudence is fundamentally\nbased on wisdom - hikmah -\n\n16\n00:01:37,000 --> 00:01:43,300\nVa dar davam khahim goftam\nke in hekmat shamel-e masaleh\n\n17\n00:01:43,600 --> 00:01:49,900\nva daf-e mofased va mahasen mishavad\n\n18\n00:01:50,200 --> 00:01:56,500\nPas dar har hukmi\nma bayad beporsim hekmat chist\n\n19\n00:01:56,800 --> 00:02:03,100\nVa agar hekmat ra daryaft konim\nfahm-e amigh-tari kahaahim dasht","content_json":null,"storage_path":null,"content_hash":"f9dccacc5cb0f3e2fd0b2085ae7a0c889bfec296d5fcb3cfef272fc811d4cc7f","cleaning_type":"llm-correction","quality_score":"89.50","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"model":"deepseek-chat-v3","corrections":12},"created_at":"2026-12-08T09:54:22.000000Z","updated_at":"2026-12-08T09:54:22.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/cleaned-outputs/a650e30b-c4bc-4a70-a9ea-420cfb51e46b
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"a650e30b-c4bc-4a70-a9ea-420cfb51e46b","processed_output_id":"af31f27b-b5ce-4292-972b-a916d15992f4","processed_output":{"id":"af31f27b-b5ce-4292-972b-a916d15992f4","output_type_id":7,"version_number":1},"source_file_id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","source_file":{"id":"62ea47ae-a79f-49ab-9dd0-56af1d3bd4af","original_filename":"mesbah_mabaheth_fa_lesson01_part01.mp3"},"cleaning_prompt_id":"45e419a4-7fb2-41b9-af52-d0c851f13520","cleaning_prompt":{"id":"45e419a4-7fb2-41b9-af52-d0c851f13520","name":"Correct Full Text","version":"1.0"},"model_id":1,"model":{"id":1,"code":"deepseek-chat-v3"},"content_text":"Bismillah al-Rahman al-Raheem.\n\nSilsileh Mabaheth-e Feghi - Dars-e Awwal\n\nAlhamdulillah Rabb al-Alameen, wa ssalatu ala Nabiymana Mohammad wa alihi al-Tahereen.\n\nDar jalseye pishin, ma shoru kardim be bahs az in masaleye mohem ke \"dali-le hukm-e shari-i\" chist. Va goftim ke hukm-e shari-i ebteres ast az moreodi ke shar maqdes, be vosileye delalat-e kalam ya delalat-e afal ya sira, bar-e luzum-e amal be amri, hokm namude ast. Va soale ma in ast ke dali-le in hukm chist?\n\nAlan dar in jalse mikhahim beguyim ke motlaqan dar fegh-e eslami, dali-le hukm-e shari-i chizi joz hekmat va masaleh va mofsedeha namitanad baashad. Va in nokteye beshar mohemi ast. Albate in be an mianast ke ma hamishe be hekmat dashtesi darim; zira mikonad hekmat mokhafi bashad. Ama asl in ast ke shar, har hukmi ra sadare mikoned, hattaan hekmati darad.\n\n*Now let me add an English portion.* The rationale behind legal rulings in Islamic jurisprudence is fundamentally based on wisdom - hikmah - which is the universal principle governing all divine legislation.\n\nVa dar davam khahim goftam ke in hekmat shamel-e masaleh va daf-e mofased va mahasen mishavad. Pas dar har hukmi, ma bayad beporsim: hekmat in hukm chist? Va agar hekmat ra daryaft konim, fahm-e amigh-tari kahaahim dasht.","content_json":null,"storage_path":null,"content_hash":"6694290e6382c35f3d9f847b5a7c37819fd23d927ac6eb6127553c5d7845681c","cleaning_type":"llm-correction","quality_score":"92.30","is_human_approved":false,"human_approved_by":null,"human_approved_at":null,"version_number":1,"superseded_by_id":null,"superseded_by":null,"is_latest":true,"processing_metadata":{"model":"deepseek-chat-v3","paragraphs":5,"corrections":23},"created_at":"2026-12-08T09:54:23.000000Z","updated_at":"2026-12-08T09:54:23.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/f6d2c7a0-0918-46ed-8bc6-a6c97f94999c
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"f6d2c7a0-0918-46ed-8bc6-a6c97f94999c","family_id":"733d763f-5974-565d-958f-27a60d592b5e","name":"Generate SRT","version":"1.0","content":"Transcribe audio into SRT format. Preserve language. Natural timing.","content_hash":"47920a647379afedbe295e76e22377bfbaa86da407181fae109f90f026199e4c","prompt_type":"extraction","purpose":"Audio pipeline","target_output_type_id":6,"target_output_type":{"id":6,"code":"subtitle","name_fa":"Zirnovis"},"target_action_id":7,"target_action":{"id":7,"code":"generate-srt","name_fa":"Generate SRT Subtitles"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:19.000000Z","updated_at":"2026-12-08T09:54:19.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/b2116821-9515-40cb-8617-736370dbea53
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"b2116821-9515-40cb-8617-736370dbea53","family_id":"158e88db-f446-5e80-90a1-2a9a50dbef2c","name":"Correct SRT","version":"1.0","content":"Fix ASR errors in SRT. Keep timing. Preserve proper nouns. Correct punctuation.","content_hash":"eb3ad0351d55fc66d5adcdba7aa4ec02ad2f825b97c940556b41d6356c662067","prompt_type":"cleaning","purpose":"Audio pipeline","target_output_type_id":6,"target_output_type":{"id":6,"code":"subtitle","name_fa":"Zirnovis"},"target_action_id":8,"target_action":{"id":8,"code":"correct-srt","name_fa":"Correct SRT Subtitles"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:19.000000Z","updated_at":"2026-12-08T09:54:19.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/fc50340f-0e1d-4a06-995e-a030726f5f41
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"fc50340f-0e1d-4a06-995e-a030726f5f41","family_id":"d9dcb2f0-bded-5b7a-bd57-f1b0934c2899","name":"Extract Full Text","version":"1.0","content":"Convert SRT to plain text. Remove timing codes. Do not correct.","content_hash":"42b5b2863fa0cfc3fc5dbe8bcd21b907ffe0c138aeadd93b912a215c852499e0","prompt_type":"extraction","purpose":"Audio pipeline","target_output_type_id":7,"target_output_type":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel"},"target_action_id":9,"target_action":{"id":9,"code":"extract-full-text","name_fa":"Extract Full Text Raw"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:20.000000Z","updated_at":"2026-12-08T09:54:20.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/45e419a4-7fb2-41b9-af52-d0c851f13520
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"45e419a4-7fb2-41b9-af52-d0c851f13520","family_id":"1ba7ce39-2ed7-56af-a9d5-8640aabd3992","name":"Correct Full Text","version":"1.0","content":"Fix ASR errors in Persian fiqh transcript. Restore punctuation. Organize paragraphs.","content_hash":"8f36728bf25255b2fa08ece26493c7ae9a3d466a1ec3cce8ab82c4976a8612ed","prompt_type":"cleaning","purpose":"Audio pipeline","target_output_type_id":7,"target_output_type":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel"},"target_action_id":10,"target_action":{"id":10,"code":"correct-full-text","name_fa":"Correct Full Text"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:20.000000Z","updated_at":"2026-12-08T09:54:20.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/5c8a5100-831c-4c92-9441-51230b9e3ebc
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"5c8a5100-831c-4c92-9441-51230b9e3ebc","family_id":"09d36707-2d04-5230-a719-b6dd808ccb2e","name":"Persian Summary","version":"1.0","content":"Write 3-5 paragraph Persian summary of fiqh lecture. Formal register.","content_hash":"8d29b614e31a635bc7992f20bb5c40863a81100aa019a0c89fe52f60077c7e34","prompt_type":"summarization","purpose":"Audio pipeline","target_output_type_id":8,"target_output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"target_action_id":11,"target_action":{"id":11,"code":"summarize-fa","name_fa":"Persian Audio Summary"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:21.000000Z","updated_at":"2026-12-08T09:54:21.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/prompts/f76cc4c9-d30f-495d-8b8b-5c66df9e9c09
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"f76cc4c9-d30f-495d-8b8b-5c66df9e9c09","family_id":"1eb25334-d38f-5e35-96fc-6d6ffc02a942","name":"English Summary","version":"1.0","content":"Write 3-5 paragraph English summary of fiqh lecture. Academic English.","content_hash":"b8e44266118c181b3aa6d960d7f52d5b4fe976ccb6acaf3d0225f0bdd687d88f","prompt_type":"summarization","purpose":"Audio pipeline","target_output_type_id":8,"target_output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"target_action_id":12,"target_action":{"id":12,"code":"summarize-en","name_fa":"English Audio Summary"},"parent_prompt_id":null,"parent_prompt":null,"is_active":true,"tags":["audio"],"metadata":{"file_type":"audio"},"created_by":null,"created_at":"2026-12-08T09:54:21.000000Z","updated_at":"2026-12-08T09:54:21.000000Z","deleted_at":null}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/models/1
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":1,"code":"deepseek-chat-v3","name_fa":"DeepSeek Chat V3","provider":"deepseek","model_type":"llm","version":"v3","endpoint":null,"context_window":65536,"is_active":true,"metadata":[],"created_at":"2026-11-28T23:54:26.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/models/2
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":2,"code":"gpt-4o","name_fa":"GPT-4o","provider":"openai","model_type":"llm","version":"4o","endpoint":null,"context_window":128000,"is_active":true,"metadata":[],"created_at":"2026-11-28T23:54:26.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/models/6
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":6,"code":"whisper-large-v3","name_fa":"Whisper Large V3","provider":"openai","model_type":"asr","version":"v3","endpoint":null,"context_window":44000000,"is_active":true,"metadata":{"language":["fa","en"]},"created_at":"2026-12-08T09:44:19.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/7
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":7,"code":"generate-srt","name_fa":"Generate SRT Subtitles","description":"ASR-based SRT generation","action_category":"transcription","input_file_types":["mp3","wav","mp4"],"output_type_id":6,"output_type":{"id":6,"code":"subtitle","name_fa":"Zirnovis"},"requires_prompt":false,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:10.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/8
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":8,"code":"correct-srt","name_fa":"Correct SRT Subtitles","description":"LLM correction of SRT","action_category":"cleaning","input_file_types":["mp3","wav","mp4"],"output_type_id":6,"output_type":{"id":6,"code":"subtitle","name_fa":"Zirnovis"},"requires_prompt":true,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:10.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/9
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":9,"code":"extract-full-text","name_fa":"Extract Full Text Raw","description":"SRT to plain text","action_category":"extraction","input_file_types":["mp3","wav","mp4"],"output_type_id":7,"output_type":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel"},"requires_prompt":false,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:10.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/10
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":10,"code":"correct-full-text","name_fa":"Correct Full Text","description":"LLM correction of full text","action_category":"cleaning","input_file_types":["mp3","wav","mp4"],"output_type_id":7,"output_type":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel"},"requires_prompt":true,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:10.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/11
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":11,"code":"summarize-fa","name_fa":"Persian Audio Summary","description":"Persian summary","action_category":"summarization","input_file_types":["mp3","wav","mp4"],"output_type_id":8,"output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"requires_prompt":true,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:11.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/automation-actions/12
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":12,"code":"summarize-en","name_fa":"English Audio Summary","description":"English summary","action_category":"summarization","input_file_types":["mp3","wav","mp4"],"output_type_id":8,"output_type":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti"},"requires_prompt":true,"is_batchable":true,"is_active":true,"created_at":"2026-12-08T09:47:11.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/output-types/6
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":6,"code":"subtitle","name_fa":"Zirnovis","description":"SRT subtitle generated by ASR","output_format":"srt","json_schema":null,"supports_chunk":false,"is_active":true,"created_at":"2026-12-08T09:44:18.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/output-types/7
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":7,"code":"full-text","name_fa":"Matn-e Kamel","description":"Full text extracted from subtitle","output_format":"text","json_schema":null,"supports_chunk":true,"is_active":true,"created_at":"2026-12-08T09:44:18.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/output-types/8
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":8,"code":"audio-summary","name_fa":"Kholase-e Souti","description":"Persian\/English summary of audio content","output_format":"text","json_schema":null,"supports_chunk":false,"is_active":true,"created_at":"2026-12-08T09:44:19.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/source-types/1
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":1,"code":"audio","label_fa":"\u0635\u0648\u062a","description":null,"is_active":true,"created_at":"2026-11-28T23:54:26.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/projects/01a22555-22dc-7332-a44a-d3ad9b67e7e2
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":{"id":"01a22555-22dc-7332-a44a-d3ad9b67e7e2","name":"\u0645\u062c\u0645\u0639 \u062d\u06a9\u0645\u062a \u062e\u0631\u0627\u0633\u0627\u0646\u06cc","description":"\u067e\u0631\u0648\u0698\u0647\u200c\u06cc \u0645\u062d\u062a\u0648\u0627\u06cc \u0647\u0648\u0634\u0645\u0646\u062f \u0645\u062c\u0645\u0639 \u062d\u06a9\u0645\u062a \u062e\u0631\u0627\u0633\u0627\u0646\u06cc","is_active":true,"created_at":"2026-11-29T03:24:26.000000Z","updated_at":"2026-11-29T03:24:26.000000Z"}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/metadata-schemas
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/metadata-schemas?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/metadata-schemas?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/metadata-schemas?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/metadata-schemas","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/datasets
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/datasets?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/datasets?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/datasets?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/datasets","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/training-jobs
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/training-jobs?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/training-jobs?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/training-jobs?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/training-jobs","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/trained-models
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/trained-models?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/trained-models?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/trained-models?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/trained-models","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/benchmark-sessions
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/benchmark-sessions?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/benchmark-sessions?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/benchmark-sessions?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/benchmark-sessions","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/feedbacks
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/feedbacks?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/feedbacks?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/feedbacks?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/feedbacks","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+========================================
+REQUEST: GET http://172.30.0.133:8160/api/v1/vector-collections
+========================================
+HTTP Status: 200
+--- Response Body ---
+{"data":[],"links":{"first":"http:\/\/172.30.0.133\/api\/v1\/vector-collections?page=1","last":"http:\/\/172.30.0.133\/api\/v1\/vector-collections?page=1","prev":null,"next":null},"meta":{"current_page":1,"from":null,"last_page":1,"links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/172.30.0.133\/api\/v1\/vector-collections?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"path":"http:\/\/172.30.0.133\/api\/v1\/vector-collections","per_page":15,"to":null,"total":0}}
+--- End Response ---
+
+
+========================================
+AUDIT COMPLETE - Wed Dec  9 02:56:22 PM UTC 2026
+========================================

@@ -1,0 +1,231 @@
+{
+  "title": "Core AI DB — Staging (Pipeline & Benchmark)",
+  "uid": "core-ai-db-staging",
+  "tags": ["core-ai-db", "staging", "pipeline"],
+  "timezone": "browser",
+  "time": { "from": "now-30d", "to": "now" },
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "panels": [
+    {
+      "type": "row",
+      "title": "Overview — row counts by pipeline stage",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 100,
+      "panels": []
+    },
+    {
+      "type": "stat", "title": "Source files", "id": 1,
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value, coalesce(sum(file_size_bytes)::text, '0') || ' B' AS sub FROM source_files WHERE deleted_at IS NULL" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "stat", "title": "Automation jobs", "id": 2,
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value, count(*) FILTER (WHERE status = 'completed') AS sub FROM automation_jobs" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "stat", "title": "Processed outputs", "id": 3,
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value, count(*) FILTER (WHERE is_latest) AS sub FROM processed_outputs WHERE deleted_at IS NULL" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "stat", "title": "Job batches", "id": 4,
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value FROM job_batches" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "stat", "title": "Datasets", "id": 5,
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value, count(*) FILTER (WHERE status = 'ready') AS sub FROM datasets" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "stat", "title": "Trained models", "id": 6,
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT count(*) AS value, count(*) FILTER (WHERE status = 'ready') AS sub FROM trained_models" }],
+      "fieldConfig": { "defaults": { "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "type": "barchart", "title": "Rows per table (all domain tables)", "id": 7,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{
+        "refId": "A", "format": "table",
+        "rawSql": "SELECT relname AS \"table\", n_live_tup AS \"rows\" FROM pg_stat_user_tables WHERE relname IN ('source_files','automation_jobs','processed_outputs','cleaned_outputs','job_batches','human_ground_truth','benchmark_sessions','benchmark_results','datasets','dataset_items','training_jobs','trained_models','model_evaluations','model_releases','vector_collection_items','feedback_logs','service_call_logs','integration_events','projects') ORDER BY n_live_tup DESC"
+      }],
+      "options": { "orientation": "horizontal", "stacking": "none", "barRadius": 4 }
+    },
+    {
+      "type": "table", "title": "PostgreSQL views (schema-defined)", "id": 8,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [
+        { "refId": "A", "format": "table", "rawSql": "SELECT 'v_latest_outputs' AS view, count(*) AS rows FROM v_latest_outputs UNION ALL SELECT 'v_execution_matrix', count(*) FROM v_execution_matrix UNION ALL SELECT 'v_benchmark_comparison', count(*) FROM v_benchmark_comparison" }
+      ],
+      "fieldConfig": { "defaults": {} }, "options": { "showHeader": true }
+    },
+    {
+      "type": "row",
+      "title": "Pipeline — files, jobs & outputs",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 13 },
+      "id": 101,
+      "panels": []
+    },
+    {
+      "type": "barchart", "title": "Source files by type", "id": 11,
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 14 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT file_type AS \"type\", count(*) AS \"files\" FROM source_files WHERE deleted_at IS NULL GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "barchart", "title": "Outputs by type & job status (latest only)", "id": 12,
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 14 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT o.output_type_id::text || ' · ' || coalesce(j.status, 'no-job') AS \"output\", count(*) AS \"outputs\" FROM v_latest_outputs o LEFT JOIN automation_jobs j ON j.id = o.job_id GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "table", "title": "Execution matrix (files × actions × status)", "id": 13,
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 14 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT file_ref, file_type, action_code, model_code, job_status, quality_score FROM v_execution_matrix ORDER BY file_ref, action_code LIMIT 100" }],
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "file_ref", "desc": false }] }
+    },
+    {
+      "type": "table", "title": "Latest outputs (v_latest_outputs)", "id": 14,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 22 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT created_at, output_type_id, job_id, char_count, quality_score, is_human_approved FROM v_latest_outputs ORDER BY created_at DESC LIMIT 50" }],
+      "options": { "showHeader": true }
+    },
+    {
+      "type": "row",
+      "title": "Benchmarks & model lifecycle",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 30 },
+      "id": 102,
+      "panels": []
+    },
+    {
+      "type": "table", "title": "Benchmark comparison (candidate vs baseline)", "id": 21,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 31 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT session_name, file_ref, output_type, overall_score, quality_rate, improvement_percent, is_candidate_better, candidate_model, baseline_model, created_at FROM v_benchmark_comparison ORDER BY created_at DESC LIMIT 50" }],
+      "options": { "showHeader": true }
+    },
+    {
+      "type": "barchart", "title": "Model evaluation scores by metric", "id": 22,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 31 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT m.name || ' v' || m.version AS \"model\", mbm.metric_name, avg(mbm.score) AS \"avg score\" FROM model_benchmark_metrics mbm JOIN model_evaluations me ON me.id = mbm.model_evaluation_id JOIN trained_models m ON m.id = me.trained_model_id GROUP BY 1, 2 ORDER BY 1, 3 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "table", "title": "Model releases", "id": 23,
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 39 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT mr.created_at, tm.name AS model, tm.version, mr.status, mr.approved_at, mr.deployed_at FROM model_releases mr JOIN trained_models tm ON tm.id = mr.trained_model_id ORDER BY mr.created_at DESC LIMIT 50" }],
+      "options": { "showHeader": true }
+    },
+    {
+      "type": "row",
+      "title": "Quality — ground truth, feedback & cleaning",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 47 },
+      "id": 103,
+      "panels": []
+    },
+    {
+      "type": "barchart", "title": "Human ground truth by output type", "id": 31,
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 48 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT output_type_id::text AS \"output type\", count(*) AS \"ground truth\" FROM human_ground_truth WHERE is_active GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "barchart", "title": "Feedback by type", "id": 32,
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 48 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT feedback_type AS \"type\", count(*) AS \"count\" FROM feedback_logs GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "barchart", "title": "Cleaned outputs by cleaning type", "id": 33,
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 48 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT coalesce(cleaning_type, 'unspecified') AS \"cleaning type\", count(*) AS \"count\" FROM cleaned_outputs WHERE deleted_at IS NULL GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "row",
+      "title": "Integrations, services & RAG",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 56 },
+      "id": 104,
+      "panels": []
+    },
+    {
+      "type": "barchart", "title": "Service call logs by service", "id": 41,
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 57 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT s.name AS \"service\", count(*) AS \"calls\", round(100.0 * count(*) FILTER (WHERE scl.http_status BETWEEN 200 AND 299) / nullif(count(*), 0), 1) AS \"success %\" FROM service_call_logs scl JOIN service_registry s ON s.id = scl.service_id GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "barchart", "title": "Integration events by reference type", "id": 42,
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 57 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT reference_type AS \"type\", count(*) AS \"events\" FROM integration_events GROUP BY 1 ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "barchart", "title": "Vector collections (items per collection)", "id": 43,
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 57 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT vc.name AS \"collection\", coalesce(vc.total_items, 0) AS \"items\", vc.status AS \"status\", vc.vector_db AS \"vector db\" FROM vector_collections vc ORDER BY 2 DESC" }],
+      "options": { "orientation": "horizontal" }
+    },
+    {
+      "type": "row",
+      "title": "Activity timeline",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 65 },
+      "id": 105,
+      "panels": []
+    },
+    {
+      "type": "timeseries", "title": "Daily activity — files / jobs / outputs created", "id": 51,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 66 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [
+        { "refId": "A", "format": "time_series", "rawSql": "SELECT date_trunc('day', created_at) AS \"time\", 'source_files' AS \"metric\", count(*) FROM source_files WHERE deleted_at IS NULL GROUP BY 1" },
+        { "refId": "B", "format": "time_series", "rawSql": "SELECT date_trunc('day', created_at) AS \"time\", 'jobs' AS \"metric\", count(*) FROM automation_jobs GROUP BY 1" },
+        { "refId": "C", "format": "time_series", "rawSql": "SELECT date_trunc('day', created_at) AS \"time\", 'outputs' AS \"metric\", count(*) FROM processed_outputs WHERE deleted_at IS NULL GROUP BY 1" }
+      ],
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } }
+    },
+    {
+      "type": "table", "title": "API keys (who has access & when last used)", "id": 52,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 66 },
+      "datasource": { "type": "postgres", "uid": "core-ai-db" },
+      "targets": [{ "refId": "A", "format": "table", "rawSql": "SELECT name, scopes, is_active, last_used_at, created_at FROM api_keys ORDER BY last_used_at NULLS LAST" }],
+      "options": { "showHeader": true }
+    }
+  ]
+}
