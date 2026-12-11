@@ -156,4 +156,104 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Rerun a test after each change to it.
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
+=== core-ai-db verification charter ===
+
+# Core-AI-DB Verification & Integration Charter
+
+**MANDATORY for every agent working in this repository.** Every claim of "verified", "cleaned", or "working" MUST be backed by real `curl` output or real `psql` SELECT output showing EXACT record IDs. Never declare anything verified without direct observation in the API or database.
+
+## Staging Environment
+
+- **API:** `http://172.30.0.133:8160/api/v1`
+- **Auth:** `X-API-Key: <key>` header OR `Authorization: Bearer <key>`
+- **DB:** PostgreSQL 16, container `core-ai-db-staging-db-1`, database `core_ai_db_staging`
+- **SSH:** `ssh -i ~/.ssh/id_53 saber@172.30.0.133`
+- **OpenAPI:** `GET /openapi.json` (63 paths)
+- **All live checks are READ-ONLY.** Do not mutate staging data or create test rows without explicit user approval.
+
+## API-First Writes
+
+- All data mutations go through the **REST API** with `X-API-Key` authentication.
+- Direct `psql` INSERT/UPDATE/DELETE on staging is **forbidden** unless the user explicitly approves.
+- `created_by` is auto-populated from the calling API key's UUID.
+
+## Valid Enums (Hard Constraints)
+
+| Column | Valid Values | NOT Valid |
+|--------|-------------|-----------|
+| `prompts.prompt_type` | `extraction`, `summarization`, `generation`, `cleaning`, `judging` | ~~`audit`~~ — use `extraction` + `tags=["audit","metadata"]` |
+| `feedback_logs.feedback_type` | `like`, `dislike`, `correction`, `flag` | ~~`comment`~~ — use `correction` with `context.suggestion` |
+| `benchmark_sessions.benchmark_type` | `ab`, `vs-ground-truth` | ~~`transcript-extraction`~~ |
+| `automation_jobs.status` | `created`, `queued`, `processing`, `completed`, `failed`, `cancelled` | — |
+| `vector_collections.status` | `building`, `ready`, `active` | — |
+| `human_ground_truth.confidence` | `low`, `medium`, `high` | — |
+
+## Column Name Gotchas
+
+- `processed_outputs.chunk_refs` (PLURAL) — not `chunk_ref`.
+- `vector_collection_items.chunk_ref` (SINGULAR) — not `chunk_refs`.
+- `vector_collections.vector_db` — not `provider`.
+- `source_files.metadata_schema_id` → FK to `metadata_schemas.id`.
+
+## Metadata Schema Format
+
+- `metadata_schemas.schema` MUST be a **key→def map**: `{"date":{"type":"string","required":true}, ...}`
+- Valid field types: `string`, `integer`, `boolean`, `object` (NOT `date`, `email`, etc.)
+- The validator (`MetadataValidator`) enforces: all `required` fields present, no unknown keys (additional: reject), correct types.
+- **Known bug:** Existing schema `3cff4bb2` uses `{fields:[...]}` array format — incompatible with validator. Create a new schema with map format as workaround.
+
+## Version Lineage (Immutability)
+
+- `processed_outputs`: `version_number`, `is_latest` (bool), `superseded_by_id` (UUID, nullable). Corrections create NEW rows; original is never updated in place.
+- `prompts`: `parent_prompt_id` (UUID, nullable), `version` (int). v2 → v1 via `parent_prompt_id`.
+- `datasets`: `previous_dataset_id` (UUID, nullable), `version_number`.
+- **Invariant:** For every row with `superseded_by_id IS NOT NULL`: the superseding row exists, has `is_latest=true`, and the superseded row has `is_latest=false`.
+
+## Exact Attribution (MM:SS / Page Numbers)
+
+- **Audio:** `chunk_ref` / `chunk_refs` must contain: `type: "audio"`, `start_timestamp` ("MM:SS"), `end_timestamp` ("MM:SS"), `start_seconds` (int), `end_seconds` (int). Constraint: `start_seconds < end_seconds`.
+- **Books/Pages:** `chunk_ref` / `chunk_refs` must contain: `type: "page"`, `page_number` (int), `start_page` (int), `end_page` (int). Constraint: `start_page <= end_page`.
+- `cleaned_outputs` must preserve the parent `processed_output`'s attribution.
+
+## Zero-Orphan Cleanup Rules
+
+- **No cascade deletes anywhere.** All FKs are `ON DELETE SET NULL`.
+- Cleanup MUST be in strict **reverse-dependency order**:
+  1. `model_benchmark_metrics` → 2. `model_evaluations` → 3. `benchmark_results` → 4. `benchmark_sessions` → 5. `trained_models` → 6. `training_jobs` → 7. `dataset_items` → 8. `datasets` → 9. `human_ground_truth` → 10. `feedback_logs` → 11. `service_call_logs` → 12. `integration_events` → 13. `vector_collection_items` → 14. `vector_collections` → 15. `cleaned_outputs` → 16. `processed_outputs` → 17. `automation_jobs` → 18. `job_batches` → 19. `source_files` → 20. `metadata_schemas` → 21. `prompts`
+- After cleanup: revoke the test API key, verify baseline counts unchanged, run all 10 orphan checks → all must return 0.
+- **Baseline counts (as of 2026-12-11):** projects=2, source_types=8, output_types=8, automation_actions=12, models=7, service_registry=5, vector_collections=4, prompts≥36 (non-deleted), api_keys=5.
+
+## Soft-Delete Tables (4)
+
+`source_files`, `prompts`, `processed_outputs`, `cleaned_outputs` use `SoftDeletes`. `DELETE` via API sets `deleted_at`; row remains in DB. `GET` returns 404 for soft-deleted rows.
+
+## Append-Only Tables
+
+- `integration_events`: POST + GET only. No PATCH/DELETE by design.
+- `service_call_logs`: POST + GET. No modification.
+
+## Test Isolation
+
+- PHPUnit: SQLite `:memory:`, `RefreshDatabase`, `QUEUE_CONNECTION=sync`, `Storage::fake('local')`.
+- 198 tests / 652 assertions. Run: `php artisan test --compact`.
+- Never run tests against the staging database.
+- Code style: `vendor/bin/pint --dirty --format agent` must pass before commit.
+
+## Formal Specification Documents
+
+All formal specs live in `plans/specs/`:
+
+| Document | Purpose |
+|----------|---------|
+| `plans/specs/dod.md` | Definition of Done — 47 verifiable pass/fail items |
+| `plans/specs/acceptance-criteria.md` | 126 ACs across 16 areas (8 functional + 8 cross-cutting) |
+| `plans/specs/user-journeys.md` | 10 journeys (3 verified, 7 design) |
+| `plans/specs/spec-completion-summary.md` | 58-gap cross-reference + phase alignment |
+| `plans/specs/unrouted-tables-and-dod-ac-audit.md` | 40-table inventory + audit |
+| `plans/specs/scenarios-with-proof-report.md` | 3 E2E scenarios with curl+psql proof |
+| `plans/specs/book-and-scan-scenario-report.md` | Scenario 2 detail |
+| `plans/specs/downstream-ai-pipeline-report.md` | Scenario 3 detail |
+
+**Before writing any feature code, read the relevant AC in `plans/specs/acceptance-criteria.md` and the DoD items in `plans/specs/dod.md`.**
+
 </laravel-boost-guidelines>
