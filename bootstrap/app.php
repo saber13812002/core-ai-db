@@ -3,6 +3,7 @@
 use App\Exceptions\FileDownloadException;
 use App\Exceptions\FileUploadException;
 use App\Exceptions\IntegrationEventReferenceException;
+use App\Exceptions\JobStateConflictException;
 use App\Exceptions\MetadataSchemaNotFoundException;
 use App\Exceptions\MetadataValidationException;
 use App\Http\Middleware\EnsureApiKey;
@@ -64,6 +65,21 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'error' => ['code' => 'unknown_reference', 'message' => $e->getMessage()],
                 ], 422);
+            }
+
+            return null;
+        });
+
+        $exceptions->render(function (JobStateConflictException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'error' => [
+                        'code' => 'job_state_conflict',
+                        'message' => $e->getMessage(),
+                        'from_status' => $e->fromStatus,
+                        'action' => $e->action,
+                    ],
+                ], 409);
             }
 
             return null;

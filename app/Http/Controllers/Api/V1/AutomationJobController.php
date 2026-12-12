@@ -73,6 +73,36 @@ class AutomationJobController extends Controller
         return (new AutomationJobResource($model))->response();
     }
 
+    /**
+     * POST /jobs/{job}/retry
+     *
+     * Reset a failed/processing job back to queued and re-enqueue it.
+     * 200 on success, 404 when the job does not exist, 409 when the
+     * current state forbids a retry (e.g. completed, cancelled).
+     */
+    public function retry(AutomationJob $job): Response
+    {
+        $model = $this->service->retry($job);
+        $model->load($this->eagerLoad());
+
+        return (new AutomationJobResource($model))->response();
+    }
+
+    /**
+     * POST /jobs/{job}/cancel
+     *
+     * Cancel a queued/processing/failed job. 200 on success, 404 when the
+     * job does not exist, 409 when the current state forbids cancellation
+     * (e.g. completed, already cancelled).
+     */
+    public function cancel(AutomationJob $job): Response
+    {
+        $model = $this->service->cancel($job);
+        $model->load($this->eagerLoad());
+
+        return (new AutomationJobResource($model))->response();
+    }
+
     public function destroy(AutomationJob $job): Response
     {
         $this->service->delete($job->getKey());

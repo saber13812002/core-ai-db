@@ -46,6 +46,8 @@ Route::prefix('v1')->group(function (): void {
     Route::apiResource('automation-flows', AutomationFlowController::class)->parameters(['automation-flows' => 'automationFlow']);
     Route::apiResource('services', ServiceRegistryController::class)->parameters(['services' => 'service']);
     Route::apiResource('jobs', AutomationJobController::class);
+    Route::post('jobs/{job}/retry', [AutomationJobController::class, 'retry'])->whereUuid('job');
+    Route::post('jobs/{job}/cancel', [AutomationJobController::class, 'cancel'])->whereUuid('job');
     Route::apiResource('job-batches', JobBatchController::class)->parameters(['job-batches' => 'jobBatch']);
     Route::post('job-batches/{jobBatch}/close-out', [JobBatchController::class, 'closeOut']);
     Route::apiResource('outputs', ProcessedOutputController::class);

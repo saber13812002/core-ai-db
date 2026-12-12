@@ -237,6 +237,8 @@ foreach ($routes as $route) {
         $uri === 'api/v1/files/upload' && $controllerMethod === 'upload' => 'upload',
         $uri === 'api/v1/files/{file}/download' && $controllerMethod === 'download' => 'download',
         $uri === 'api/v1/job-batches/{jobBatch}/close-out' && $controllerMethod === 'closeOut' => 'closeOut',
+        $uri === 'api/v1/jobs/{job}/retry' && $controllerMethod === 'retry' => 'jobRetry',
+        $uri === 'api/v1/jobs/{job}/cancel' && $controllerMethod === 'cancel' => 'jobCancel',
         default => null,
     };
 
@@ -403,6 +405,29 @@ foreach ($routes as $route) {
             $op['responses'] = [
                 '200' => ['description' => 'Closed batch.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/ResourceData']]]],
                 '404' => ['description' => 'Not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+            ] + $error401;
+            break;
+
+        case 'jobRetry':
+            $op['summary'] = 'Retry a job';
+            $op['description'] = 'Resets a failed/processing/queued job back to queued and re-enqueues it for the worker. '
+                . 'The job\'s error_message and timestamps are cleared before re-dispatch.';
+            $op['parameters'] = $params;
+            $op['responses'] = [
+                '200' => ['description' => 'Job re-queued.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/ResourceData']]]],
+                '404' => ['description' => 'Job not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+                '409' => ['description' => 'Current job status does not allow a retry (e.g. completed, cancelled).', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+            ] + $error401;
+            break;
+
+        case 'jobCancel':
+            $op['summary'] = 'Cancel a job';
+            $op['description'] = 'Cancels a queued/processing/failed job. A job that has already completed cannot be cancelled.';
+            $op['parameters'] = $params;
+            $op['responses'] = [
+                '200' => ['description' => 'Job cancelled.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/ResourceData']]]],
+                '404' => ['description' => 'Job not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+                '409' => ['description' => 'Current job status does not allow cancellation (e.g. completed, already cancelled).', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
             ] + $error401;
             break;
 
