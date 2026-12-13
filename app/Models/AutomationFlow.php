@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property array<int, string>|null $input_file_types
  * @property int|null $output_type_id
  * @property int|null $action_id
+ * @property array<int, array<string, mixed>>|null $steps
  * @property array<string, mixed>|null $config
  * @property bool $is_active
  * @property Carbon $created_at
@@ -30,7 +31,7 @@ use Illuminate\Support\Carbon;
  */
 #[Fillable([
     'name', 'platform', 'platform_flow_id', 'description',
-    'input_file_types', 'output_type_id', 'action_id', 'config', 'is_active',
+    'input_file_types', 'output_type_id', 'action_id', 'steps', 'config', 'is_active',
 ])]
 #[Table(name: 'automation_flows')]
 class AutomationFlow extends Model
@@ -48,6 +49,7 @@ class AutomationFlow extends Model
         return [
             'input_file_types' => 'array',
             'config' => 'array',
+            'steps' => 'array',
             'is_active' => 'boolean',
         ];
     }

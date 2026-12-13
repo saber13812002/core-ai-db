@@ -239,6 +239,7 @@ foreach ($routes as $route) {
         $uri === 'api/v1/job-batches/{jobBatch}/close-out' && $controllerMethod === 'closeOut' => 'closeOut',
         $uri === 'api/v1/jobs/{job}/retry' && $controllerMethod === 'retry' => 'jobRetry',
         $uri === 'api/v1/jobs/{job}/cancel' && $controllerMethod === 'cancel' => 'jobCancel',
+        $uri === 'api/v1/automation-flows/{automationFlow}/execute' && $controllerMethod === 'execute' => 'flowExecute',
         default => null,
     };
 
@@ -428,6 +429,46 @@ foreach ($routes as $route) {
                 '200' => ['description' => 'Job cancelled.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/ResourceData']]]],
                 '404' => ['description' => 'Job not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
                 '409' => ['description' => 'Current job status does not allow cancellation (e.g. completed, already cancelled).', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+            ] + $error401;
+            break;
+
+        case 'flowExecute':
+            $formRequest = formRequestFor($controller, $controllerMethod);
+            $op['summary'] = 'Execute an automation flow';
+            $op['description'] = 'GAP-47: runs the flow\'s ordered `steps` against a source file. Creates one job_batches record plus one queued automation_job per step, links each job to the flow and source file, and enqueues them. Returns the batch and its jobs.';
+            $op['parameters'] = $params;
+            $op['requestBody'] = [
+                'required' => true,
+                'content' => ['application/json' => [
+                    'schema' => $formRequest !== null ? requestSchema($formRequest, false) : [
+                        'type' => 'object',
+                        'properties' => [
+                            'source_file_id' => ['type' => 'string', 'description' => 'UUID of the source file to run the flow against.'],
+                            'batch_name' => ['type' => 'string', 'description' => 'Optional name for the created job batch.'],
+                            'metadata' => ['type' => 'object', 'description' => 'Optional free-form context stamped onto every generated job.'],
+                        ],
+                        'required' => ['source_file_id'],
+                    ],
+                ]],
+            ];
+            $op['responses'] = [
+                '201' => [
+                    'description' => 'Batch created and jobs enqueued.',
+                    'content' => ['application/json' => ['schema' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'data' => [
+                                'type' => 'object',
+                                'properties' => [
+                                    'batch' => ['\$ref' => '#/components/schemas/ResourceData'],
+                                    'jobs' => ['type' => 'array', 'items' => ['\$ref' => '#/components/schemas/ResourceData']],
+                                ],
+                            ],
+                        ],
+                    ]]],
+                ],
+                '404' => ['description' => 'Flow or source file not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+                '422' => ['description' => 'Invalid input, or the flow has no steps.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
             ] + $error401;
             break;
 

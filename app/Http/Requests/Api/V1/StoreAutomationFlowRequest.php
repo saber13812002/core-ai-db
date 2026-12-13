@@ -24,6 +24,11 @@ class StoreAutomationFlowRequest extends FormRequest
             'input_file_types' => ['nullable', 'array'],
             'output_type_id' => ['nullable', 'integer', 'exists:output_types,id'],
             'action_id' => ['nullable', 'integer', 'exists:automation_actions,id'],
+            'steps' => ['nullable', 'array'],
+            'steps.*.action_id' => ['nullable', 'integer', 'exists:automation_actions,id'],
+            'steps.*.model_id' => ['nullable', 'integer', 'exists:models,id'],
+            'steps.*.prompt_id' => ['nullable', 'uuid', 'exists:prompts,id'],
+            'steps.*.priority' => ['nullable', 'integer'],
             'config' => ['nullable', 'array'],
             'is_active' => ['boolean'],
         ];

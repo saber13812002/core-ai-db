@@ -43,6 +43,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $error_message
  * @property int $retry_count
  * @property int $max_retries
+ * @property int|null $timeout_seconds
  * @property Carbon $queued_at
  * @property Carbon|null $started_at
  * @property Carbon|null $completed_at
@@ -58,7 +59,7 @@ use Illuminate\Support\Carbon;
     'estimated_cost_usd', 'estimated_duration_sec', 'actual_cost_usd',
     'actual_duration_sec', 'token_count', 'service_id', 'external_job_id',
     'request_payload', 'response_payload', 'error_message', 'retry_count',
-    'max_retries', 'queued_at', 'started_at', 'completed_at', 'created_by',
+    'max_retries', 'timeout_seconds', 'queued_at', 'started_at', 'completed_at', 'created_by',
     'source', 'is_automatic',
 ])]
 #[Table(name: 'automation_jobs', timestamps: false)]
@@ -87,6 +88,7 @@ class AutomationJob extends Model
             'response_payload' => 'array',
             'retry_count' => 'integer',
             'max_retries' => 'integer',
+            'timeout_seconds' => 'integer',
             'queued_at' => 'datetime',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',

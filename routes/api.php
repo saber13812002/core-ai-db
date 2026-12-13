@@ -44,6 +44,7 @@ Route::prefix('v1')->group(function (): void {
     Route::apiResource('prompts', MasterPromptController::class);
     Route::apiResource('models', AiModelController::class);
     Route::apiResource('automation-flows', AutomationFlowController::class)->parameters(['automation-flows' => 'automationFlow']);
+    Route::post('automation-flows/{automationFlow}/execute', [AutomationFlowController::class, 'execute'])->whereUuid('automationFlow');
     Route::apiResource('services', ServiceRegistryController::class)->parameters(['services' => 'service']);
     Route::apiResource('jobs', AutomationJobController::class);
     Route::post('jobs/{job}/retry', [AutomationJobController::class, 'retry'])->whereUuid('job');

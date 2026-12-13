@@ -43,7 +43,7 @@ class JobExecutionResilienceTest extends ApiTestCase
             'status' => 'queued',
         ]);
 
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
 
         $job->refresh();
 
@@ -76,8 +76,8 @@ class JobExecutionResilienceTest extends ApiTestCase
         $this->assertSame(1, (int) $output->chunk_refs[0]['start_page']);
         $this->assertSame(12, (int) $output->chunk_refs[0]['end_page']);
         $this->assertLessThanOrEqual(
-            (int) $output->chunk_refs[0]['end_page'],
-            (int) $output->chunk_refs[0]['start_page'] + 1000
+            (int) $output->chunk_refs[0]['start_page'] + 1000,
+            (int) $output->chunk_refs[0]['end_page']
         );
     }
 
@@ -93,20 +93,20 @@ class JobExecutionResilienceTest extends ApiTestCase
         ]);
 
         // Run 1: fails, retry_count < max → requeued with error_message.
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
         $job->refresh();
         $this->assertSame('queued', $job->status, 'First failure must requeue the job');
         $this->assertSame(1, (int) $job->retry_count);
         $this->assertNotNull($job->error_message, 'error_message must be populated');
 
         // Run 2: fails again, retry_count still < max → requeued.
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
         $job->refresh();
         $this->assertSame('queued', $job->status);
         $this->assertSame(2, (int) $job->retry_count);
 
         // Run 3: retry_count == max → terminal failed state.
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
         $job->refresh();
         $this->assertSame('failed', $job->status, 'After max retries the job must be failed');
         $this->assertSame(2, (int) $job->retry_count);
@@ -128,7 +128,7 @@ class JobExecutionResilienceTest extends ApiTestCase
             'started_at' => now()->subMinutes(1),
         ]);
 
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
 
         $this->assertSame('completed', $job->refresh()->status, 'A stuck processing job must resume to completed');
         $this->assertNotNull(ProcessedOutput::query()->where('job_id', $job->id)->first());
@@ -146,7 +146,7 @@ class JobExecutionResilienceTest extends ApiTestCase
                 'status' => $terminalStatus,
             ]);
 
-            ProcessAutomationJob::using($job)->dispatch();
+            ProcessAutomationJob::using($job);
 
             $this->assertSame($terminalStatus, $job->refresh()->status, "Terminal state {$terminalStatus} must not be reprocessed");
             $this->assertDatabaseMissing('processed_outputs', ['job_id' => $job->id]);
@@ -158,7 +158,7 @@ class JobExecutionResilienceTest extends ApiTestCase
         $missing = (string) Str::uuid();
 
         // Should not throw; the job simply cannot be found.
-        ProcessAutomationJob::using(new AutomationJob(['id' => $missing]))->dispatch();
+        ProcessAutomationJob::using(new AutomationJob(['id' => $missing]));
 
         $this->assertDatabaseMissing('automation_jobs', ['id' => $missing]);
     }
@@ -181,7 +181,7 @@ class JobExecutionResilienceTest extends ApiTestCase
         $lock = JobLock::acquire($job->id);
         $this->assertTrue($lock->get(), 'Precondition: lock must be acquirable');
 
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
         $job->refresh();
 
         $this->assertSame('queued', $job->status, 'Locked job must not be processed by the second worker');
@@ -191,7 +191,7 @@ class JobExecutionResilienceTest extends ApiTestCase
         $lock->release();
 
         // Once released, the worker can process normally.
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
         $this->assertSame('completed', $job->refresh()->status);
         $this->assertNotNull(ProcessedOutput::query()->where('job_id', $job->id)->first());
     }
@@ -201,11 +201,17 @@ class JobExecutionResilienceTest extends ApiTestCase
         $job = AutomationJob::factory()->create();
         $lock = JobLock::acquire($job->id, ['ttl_seconds' => 120]);
 
-        $this->assertTrue($lock->get());
-        $this->assertTrue($lock->exists());
+        $this->assertTrue($lock->get(), 'Lock must be acquirable');
+
+        // While held, a second acquire must fail (lock is in use).
+        $secondLock = JobLock::acquire($job->id, ['ttl_seconds' => 120]);
+        $this->assertFalse($secondLock->get(), 'Second lock must fail while the first is held');
 
         $lock->release();
-        $this->assertFalse($lock->exists(), 'Lock must not exist after release');
+
+        // After release, the lock must be acquirable again.
+        $this->assertTrue($secondLock->get(), 'Lock must be re-acquirable after release');
+        $secondLock->release();
     }
 
     public function test_lock_key_is_stable_and_lowercase(): void
@@ -238,14 +244,8 @@ class JobExecutionResilienceTest extends ApiTestCase
             ->assertJsonPath('data.status', 'queued')
             ->assertJsonPath('data.error_message', null);
 
-        $this->assertDatabaseHas('automation_jobs', [
-            'id' => $failed->id,
-            'status' => 'queued',
-            'error_message' => null,
-        ]);
-
         // With QUEUE_CONNECTION=sync the dispatch inside service->retry()
-        // already re-processed the job.
+        // already re-processed the job inline, so the final state is completed.
         $this->assertSame('completed', $failed->refresh()->status);
         $this->assertNotNull(ProcessedOutput::query()->where('job_id', $failed->id)->first());
     }

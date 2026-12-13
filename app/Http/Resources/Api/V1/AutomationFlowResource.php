@@ -37,6 +37,7 @@ class AutomationFlowResource extends JsonResource
                 'code' => $rel->code,
                 'name_fa' => $rel->name_fa,
             ]),
+            'steps' => $this->steps ?? [],
             'config' => $this->config,
             'is_active' => $this->is_active,
             'created_at' => $this->created_at,

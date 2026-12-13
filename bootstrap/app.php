@@ -2,11 +2,13 @@
 
 use App\Exceptions\FileDownloadException;
 use App\Exceptions\FileUploadException;
+use App\Exceptions\FlowHasNoStepsException;
 use App\Exceptions\IntegrationEventReferenceException;
 use App\Exceptions\JobStateConflictException;
 use App\Exceptions\MetadataSchemaNotFoundException;
 use App\Exceptions\MetadataValidationException;
 use App\Http\Middleware\EnsureApiKey;
+use App\Http\Middleware\HandleIdempotencyKey;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -23,12 +25,23 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [
             EnsureApiKey::class,
+            HandleIdempotencyKey::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->render(function (FlowHasNoStepsException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'error' => ['code' => 'flow_has_no_steps', 'message' => $e->getMessage()],
+                ], 422);
+            }
+
+            return null;
+        });
 
         $exceptions->render(function (FileUploadException $e, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {

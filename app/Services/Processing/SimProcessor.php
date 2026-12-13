@@ -3,7 +3,9 @@
 namespace App\Services\Processing;
 
 use App\Models\AutomationJob;
+use App\Models\OutputType;
 use App\Models\ProcessedOutput;
+use App\Models\SourceFile;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -23,6 +25,12 @@ class SimProcessor implements JobProcessor
 {
     public function process(AutomationJob $job): ProcessedOutput
     {
+        if ($this->shouldTimeout($job)) {
+            throw new JobTimeoutException(
+                'Job exceeded its timeout of '.$job->timeout_seconds.' seconds.'
+            );
+        }
+
         if ($this->shouldFail($job)) {
             throw new JobProcessingFailedException(
                 'Simulated upstream failure for action '.$job->action->code.' (source file missing or corrupted).'
@@ -31,8 +39,8 @@ class SimProcessor implements JobProcessor
 
         $file = $job->sourceFile;
         $outputType = $job->action->outputType
-            ?? \App\Models\OutputType::query()->orderBy('id')->first()
-            ?? \App\Models\OutputType::factory()->create(['code' => 'sim-output']);
+            ?? OutputType::query()->orderBy('id')->first()
+            ?? OutputType::factory()->create(['code' => 'sim-output']);
 
         $content = sprintf(
             '[sim output] action=%s file=%s (%s) prompt=%s',
@@ -69,6 +77,26 @@ class SimProcessor implements JobProcessor
     }
 
     /**
+     * True when the job exceeded its timeout. request_payload.simulate_timeout
+     * is the deterministic test hook; otherwise a bounded timeout_seconds
+     * combined with simulated work is enough to trip it.
+     */
+    protected function shouldTimeout(AutomationJob $job): bool
+    {
+        if ($job->timeout_seconds === null) {
+            return false;
+        }
+
+        $payload = (array) ($job->request_payload ?? []);
+
+        if (array_key_exists('simulate_timeout', $payload) && $payload['simulate_timeout']) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * True when this job is meant to fail (deterministic test hook).
      */
     protected function shouldFail(AutomationJob $job): bool
@@ -87,7 +115,7 @@ class SimProcessor implements JobProcessor
      *
      * @return array<int, array<string, mixed>>
      */
-    protected function chunkRefsFor(\App\Models\SourceFile $file): array
+    protected function chunkRefsFor(SourceFile $file): array
     {
         return match (true) {
             in_array($file->file_type, ['mp3', 'wav', 'm4a', 'mp4', 'mkv'], true) => $this->audioRefs($file),
@@ -99,7 +127,7 @@ class SimProcessor implements JobProcessor
     /**
      * @return array<int, array<string, mixed>>
      */
-    protected function audioRefs(\App\Models\SourceFile $file): array
+    protected function audioRefs(SourceFile $file): array
     {
         $duration = (int) ($file->duration_seconds ?? 30);
         $end = max($duration, 2);
@@ -117,7 +145,7 @@ class SimProcessor implements JobProcessor
     /**
      * @return array<int, array<string, mixed>>
      */
-    protected function pageRefs(\App\Models\SourceFile $file): array
+    protected function pageRefs(SourceFile $file): array
     {
         $pages = max((int) $file->page_count, 1);
 

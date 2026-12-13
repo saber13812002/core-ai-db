@@ -36,6 +36,7 @@ class JobBatchResource extends JsonResource
             'triggered_by' => $this->triggered_by,
             'completed_at' => $this->completed_at,
             'created_at' => $this->created_at,
+            'jobs' => $this->whenLoaded('jobs', fn (): array => AutomationJobResource::collection($this->jobs)->resolve()),
         ];
     }
 }

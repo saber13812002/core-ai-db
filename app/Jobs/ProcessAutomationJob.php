@@ -4,8 +4,9 @@ namespace App\Jobs;
 
 use App\Models\AutomationJob;
 use App\Services\Processing\JobProcessor;
+use App\Services\Processing\JobTimeoutException;
+use App\Support\JobLock;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -23,11 +24,20 @@ use Throwable;
  * Concurrency safety (GAP-32): the job acquires an atomic cache lock for
  * the job id and re-checks the job's status inside the lock, so a second
  * concurrent dispatch (or a retry endpoint call) observes the state change
- * and no-ops instead of double-processing.
+ * and no-ops instead of double-processing. Because that lock — not a queue
+ * unique-id — is the real dedup mechanism, this job intentionally does NOT
+ * implement ShouldBeUnique (a unique queue lock would wrongly suppress the
+ * deliberate re-dispatches that power the retry / re-run state machine).
+ *
+ * NOTE: `ProcessAutomationJob` carries its id in the constructor, so it is
+ * always created explicitly via the `using()` factory below (which also
+ * performs the dispatch). The trait's static `dispatch()`/`dispatchSync()`
+ * helpers are unusable for this class because they construct `new static()`
+ * with no arguments.
  *
  * @implements ShouldQueue<AutomationJob>
  */
-class ProcessAutomationJob implements ShouldQueue, ShouldBeUnique
+class ProcessAutomationJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -38,23 +48,27 @@ class ProcessAutomationJob implements ShouldQueue, ShouldBeUnique
         public string $jobId,
     ) {}
 
-    public static function using(AutomationJob $job): self
-    {
-        return new self($job->getKey());
-    }
-
     /**
-     * Unique by job id: the queue will not enqueue a duplicate of a job
-     * that is already pending/in-flight.
+     * Create the job AND dispatch it in one call. Returns the job id.
+     *
+     * Because the constructor carries state, the framework's static
+     * `dispatch()` helpers cannot be used (they would `new static()` with
+     * no arguments). This is the single supported way to enqueue a job.
      */
-    public function uniqueId(): string
+    public static function using(AutomationJob $job, ?string $queue = null): string
     {
-        return $this->jobId;
-    }
+        $instance = new static((string) $job->getKey());
 
-    public function uniqueFor(): int
-    {
-        return 3600;
+        if ($queue !== null) {
+            $instance->onQueue($queue);
+        }
+
+        // The Dispatchable::dispatch() helper forwards its arguments to
+        // `new static(...)`, so we must pass the job id explicitly; a bare
+        // ->dispatch() would construct with zero arguments and fail.
+        $instance->dispatch($instance->jobId);
+
+        return (string) $job->getKey();
     }
 
     /**
@@ -72,7 +86,7 @@ class ProcessAutomationJob implements ShouldQueue, ShouldBeUnique
             return;
         }
 
-        $lock = \App\Support\JobLock::acquire($job->id);
+        $lock = JobLock::acquire($job->id);
 
         if (! $lock->get()) {
             // Another worker (or a concurrent retry) already owns this job.
@@ -119,6 +133,14 @@ class ProcessAutomationJob implements ShouldQueue, ShouldBeUnique
 
         try {
             $output = $processor->process($job);
+
+            $elapsed = $startedAt->diffInSeconds(Carbon::now());
+
+            if ($job->timeout_seconds !== null && $elapsed > (int) $job->timeout_seconds) {
+                throw new JobTimeoutException(
+                    'Job exceeded its timeout of '.$job->timeout_seconds.' seconds (ran '.$elapsed.'s).'
+                );
+            }
 
             $job->forceFill([
                 'status' => 'completed',

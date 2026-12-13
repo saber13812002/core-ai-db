@@ -18,12 +18,13 @@ use Illuminate\Support\Carbon;
  * @property string $key
  * @property string $route_path
  * @property string $reference_id
+ * @property string|null $request_hash
  * @property int $response_status
  * @property Carbon $expires_at
  * @property Carbon $created_at
  */
 #[Fillable([
-    'api_key_id', 'key', 'route_path', 'reference_id', 'response_status', 'expires_at',
+    'api_key_id', 'key', 'route_path', 'reference_id', 'request_hash', 'response_status', 'expires_at',
 ])]
 #[Table(name: 'idempotency_keys', timestamps: false)]
 #[WithoutTimestamps]

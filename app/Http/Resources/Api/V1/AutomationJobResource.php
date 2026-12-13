@@ -81,6 +81,7 @@ class AutomationJobResource extends JsonResource
             'error_message' => $this->error_message,
             'retry_count' => $this->retry_count,
             'max_retries' => $this->max_retries,
+            'timeout_seconds' => $this->timeout_seconds,
             'queued_at' => $this->queued_at,
             'started_at' => $this->started_at,
             'completed_at' => $this->completed_at,

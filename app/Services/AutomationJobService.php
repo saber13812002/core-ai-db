@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
+use App\Exceptions\JobStateConflictException;
 use App\Jobs\ProcessAutomationJob;
 use App\Models\AutomationJob;
 use App\Repositories\AutomationJobRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Throwable;
 
 class AutomationJobService extends BaseService
 {
@@ -34,7 +34,7 @@ class AutomationJobService extends BaseService
     public function enqueue(AutomationJob $job): AutomationJob
     {
         if (in_array($job->status, ['completed', 'cancelled'], true)) {
-            throw new \App\Exceptions\JobStateConflictException(
+            throw new JobStateConflictException(
                 $job->status,
                 'enqueue',
                 'Cannot enqueue a job that is already terminal.',
@@ -43,9 +43,7 @@ class AutomationJobService extends BaseService
 
         $job->forceFill(['status' => 'queued'])->save();
 
-        ProcessAutomationJob::using($job)->dispatch(
-            onQueue: (string) config('queue.default', 'default')
-        );
+        ProcessAutomationJob::using($job, (string) config('queue.default', 'default'));
 
         return $job->refresh();
     }
@@ -59,7 +57,7 @@ class AutomationJobService extends BaseService
         $this->repository->retry($job->getKey());
 
         $job = $job->refresh();
-        ProcessAutomationJob::using($job)->dispatch();
+        ProcessAutomationJob::using($job);
 
         return $job;
     }

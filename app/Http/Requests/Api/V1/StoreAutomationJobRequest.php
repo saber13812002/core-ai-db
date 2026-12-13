@@ -45,6 +45,7 @@ class StoreAutomationJobRequest extends FormRequest
             'error_message' => ['nullable', 'string'],
             'retry_count' => ['nullable', 'integer', 'min:0'],
             'max_retries' => ['nullable', 'integer', 'min:0'],
+            'timeout_seconds' => ['nullable', 'integer', 'min:1'],
             'started_at' => ['nullable', 'date'],
             'completed_at' => ['nullable', 'date'],
             'created_by' => ['nullable', 'uuid'],
