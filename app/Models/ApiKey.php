@@ -20,13 +20,14 @@ use Illuminate\Support\Carbon;
  * @property string $key_hash
  * @property array<string, mixed>|null $scopes
  * @property bool $is_active
+ * @property Carbon|null $expires_at
  * @property Carbon|null $last_used_at
  * @property string|null $created_by
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
 #[Fillable([
-    'name', 'key_hash', 'scopes', 'is_active', 'last_used_at', 'created_by',
+    'name', 'key_hash', 'scopes', 'is_active', 'expires_at', 'last_used_at', 'created_by',
 ])]
 #[Table(name: 'api_keys')]
 class ApiKey extends Model
@@ -44,6 +45,7 @@ class ApiKey extends Model
         return [
             'scopes' => 'array',
             'is_active' => 'boolean',
+            'expires_at' => 'datetime',
             'last_used_at' => 'datetime',
         ];
     }
@@ -54,6 +56,14 @@ class ApiKey extends Model
     public static function hashKey(string $plainKey): string
     {
         return hash('sha256', $plainKey);
+    }
+
+    /**
+     * True when the key has a past expiration timestamp.
+     */
+    public function isExpired(): bool
+    {
+        return $this->expires_at !== null && $this->expires_at->isPast();
     }
 
     /**

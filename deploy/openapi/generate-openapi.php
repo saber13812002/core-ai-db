@@ -48,6 +48,7 @@ const RESOURCE_NOTES = [
     'vector-collections' => 'RAG collections. Sub-resource items: /api/v1/vector-collections/{vectorCollection}/items.',
     'feedbacks' => 'Like/dislike/correction/flag feedback on outputs.',
     'service-call-logs' => 'Audit log of external service calls.',
+    'api-keys' => 'GAP-1: API key management. POST creates a key and returns the plaintext secret exactly once; only its SHA-256 hash is stored. DELETE revokes (is_active=false). Expiry (expires_at) and scopes are supported.',
 ];
 
 /** @return list<string> */
@@ -229,6 +230,9 @@ foreach ($routes as $route) {
     ]];
 
     $type = match (true) {
+        $uri === 'api/v1/api-keys' && $controllerMethod === 'index' => 'apiKeyIndex',
+        $uri === 'api/v1/api-keys' && $controllerMethod === 'store' => 'apiKeyStore',
+        $uri === 'api/v1/api-keys/{apiKey}' && $controllerMethod === 'destroy' => 'apiKeyDestroy',
         $controllerMethod === 'index' => 'index',
         $controllerMethod === 'store' => 'store',
         $controllerMethod === 'show' => 'show',
@@ -412,7 +416,7 @@ foreach ($routes as $route) {
         case 'jobRetry':
             $op['summary'] = 'Retry a job';
             $op['description'] = 'Resets a failed/processing/queued job back to queued and re-enqueues it for the worker. '
-                . 'The job\'s error_message and timestamps are cleared before re-dispatch.';
+                .'The job\'s error_message and timestamps are cleared before re-dispatch.';
             $op['parameters'] = $params;
             $op['responses'] = [
                 '200' => ['description' => 'Job re-queued.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/ResourceData']]]],
@@ -469,6 +473,58 @@ foreach ($routes as $route) {
                 ],
                 '404' => ['description' => 'Flow or source file not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
                 '422' => ['description' => 'Invalid input, or the flow has no steps.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+            ] + $error401;
+            break;
+
+        case 'apiKeyIndex':
+            $op['summary'] = 'List API keys';
+            $op['description'] = 'GAP-1: lists API key metadata (never the hash or plaintext). Use ?per_page=N to control page size.';
+            $params[] = ['name' => 'per_page', 'in' => 'query', 'required' => false, 'schema' => ['type' => 'integer', 'default' => 50]];
+            $op['parameters'] = $params;
+            $op['responses'] = [
+                '200' => [
+                    'description' => 'Collection of API key metadata.',
+                    'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Paginated']]],
+                ],
+            ] + $error401;
+            break;
+
+        case 'apiKeyStore':
+            $formRequest = formRequestFor($controller, $controllerMethod);
+            $op['summary'] = 'Create an API key';
+            $op['description'] = 'GAP-1: creates a new key. The response `data` object is the standard key metadata PLUS a `plaintext` field containing the full secret (sk_live_...). This is the only time the plaintext is ever returned — the DB stores its SHA-256 hash.';
+            $op['requestBody'] = [
+                'required' => true,
+                'content' => ['application/json' => [
+                    'schema' => $formRequest !== null ? requestSchema($formRequest, false) : ['type' => 'object'],
+                ]],
+            ];
+            $op['responses'] = [
+                '201' => [
+                    'description' => 'Key created.',
+                    'content' => ['application/json' => ['schema' => ['type' => 'object', 'properties' => [
+                        'data' => ['type' => 'object', 'properties' => [
+                            'id' => ['type' => 'string', 'format' => 'uuid'],
+                            'name' => ['type' => 'string'],
+                            'scopes' => ['type' => ['array', 'null'], 'items' => ['type' => 'string']],
+                            'is_active' => ['type' => 'boolean'],
+                            'expires_at' => ['type' => ['string', 'null'], 'format' => 'date-time'],
+                            'plaintext' => ['type' => 'string', 'description' => 'The secret (sk_live_...). Return this to the caller and persist it — it is never retrievable again.'],
+                            'created_at' => ['type' => 'string', 'format' => 'date-time'],
+                        ]]],
+                    ]]],
+                ],
+                '422' => ['description' => 'Validation error (e.g. duplicate name).', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
+            ] + $error401;
+            break;
+
+        case 'apiKeyDestroy':
+            $op['summary'] = 'Revoke an API key';
+            $op['description'] = 'GAP-1: sets is_active=false. The key is immediately rejected by auth middleware with 401. The row is kept for audit (no hard delete).';
+            $op['parameters'] = $params;
+            $op['responses'] = [
+                '204' => ['description' => 'Key revoked.'],
+                '404' => ['description' => 'Not found.', 'content' => ['application/json' => ['schema' => ['\$ref' => '#/components/schemas/Error']]]],
             ] + $error401;
             break;
 

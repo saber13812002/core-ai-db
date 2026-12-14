@@ -29,6 +29,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | API rate limiting (GAP-35)
+    |--------------------------------------------------------------------------
+    |
+    | The throttle applied to every /api/v1/* route. "attempts" is the max
+    | number of requests a single caller (identified by API key id, falling
+    | back to IP) may make within a one-minute window. Exceeding the limit
+    | returns 429 with a Retry-After header.
+    |
+    */
+
+    'rate_limit' => [
+        'attempts' => (int) env('AI_FACTORY_RATE_LIMIT_ATTEMPTS', 60),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | File uploads
     |--------------------------------------------------------------------------
     |

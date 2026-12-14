@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AiModelController;
+use App\Http\Controllers\Api\V1\ApiKeyController;
 use App\Http\Controllers\Api\V1\AutomationActionController;
 use App\Http\Controllers\Api\V1\AutomationFlowController;
 use App\Http\Controllers\Api\V1\AutomationJobController;
@@ -32,7 +33,12 @@ use App\Http\Controllers\Api\V1\VectorCollectionController;
 use App\Http\Controllers\Api\V1\VectorCollectionItemController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1')->group(function (): void {
+Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
+    // GAP-1: API key management (plaintext secret returned once on create).
+    Route::get('api-keys', [ApiKeyController::class, 'index']);
+    Route::post('api-keys', [ApiKeyController::class, 'store']);
+    Route::delete('api-keys/{apiKey}', [ApiKeyController::class, 'destroy'])->whereUuid('apiKey');
+
     Route::apiResource('files', SourceFileController::class);
     Route::post('files/upload', [SourceFileController::class, 'upload']);
     Route::get('files/{file}/download', [SourceFileController::class, 'download']);
